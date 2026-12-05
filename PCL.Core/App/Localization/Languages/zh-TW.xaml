@@ -1,4 +1,4 @@
-﻿<!-- Formatted by xaml-lang-formatter at 2026-06-28T17:16:52. -->
+<!-- Formatted by xaml-lang-formatter at 2026-06-28T17:16:52. -->
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -1509,6 +1509,14 @@
     <sys:String x:Key="Launch.Account.Auth.OAuthLogin">開始 OAuth 登入</sys:String>
     <sys:String x:Key="Launch.Account.Auth.UsePassword">»   使用密碼登入</sys:String>
     <sys:String x:Key="Launch.Account.Auth.UseOAuth">»   使用 OAuth 登入</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.WebQuickLogin">網頁快速登入</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.WebQuickLogin.BadPayload">皮膚站沒有回傳完整的登入憑證</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.WebQuickLogin.Failed">網頁快速登入失敗：{0}</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.WebQuickLogin.Running">網頁快速登入正在進行中，請先在瀏覽器裡完成登入</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.WebQuickLogin.Success">網頁快速登入成功：{0}</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.WebQuickLogin.Timeout">網頁快速登入等待逾時，請重新發起登入</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.WebQuickLogin.Unsupported">這個驗證伺服器沒有開通網頁快速登入，請改用密碼或 OAuth 登入</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.WebQuickLogin.Waiting">已在瀏覽器中開啟皮膚站登入頁，登入完成後會自動建立設定檔（3 分鐘內有效）</sys:String>
 
     <!-- Launch.Account.LoginDialog -->
 

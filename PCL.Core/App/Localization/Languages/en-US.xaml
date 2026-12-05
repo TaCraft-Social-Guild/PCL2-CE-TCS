@@ -1,4 +1,4 @@
-﻿<!-- Formatted by xaml-lang-formatter at 2026-06-28T17:16:52. -->
+<!-- Formatted by xaml-lang-formatter at 2026-06-28T17:16:52. -->
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -1509,6 +1509,14 @@
     <sys:String x:Key="Launch.Account.Auth.OAuthLogin">Start OAuth login</sys:String>
     <sys:String x:Key="Launch.Account.Auth.UsePassword">»  Use password login</sys:String>
     <sys:String x:Key="Launch.Account.Auth.UseOAuth">»  Use OAuth login</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.WebQuickLogin">Web quick login</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.WebQuickLogin.BadPayload">The skin site did not return complete login credentials.</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.WebQuickLogin.Failed">Web quick login failed: {0}</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.WebQuickLogin.Running">A web quick login is already in progress. Finish it in your browser first.</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.WebQuickLogin.Success">Web quick login succeeded: {0}</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.WebQuickLogin.Timeout">Timed out waiting for web quick login. Please try again.</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.WebQuickLogin.Unsupported">This authentication server has not enabled web quick login. Use password or OAuth login instead.</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.WebQuickLogin.Waiting">The skin site login page has been opened in your browser. The profile will be created automatically once you finish (valid for 3 minutes).</sys:String>
 
     <!-- Launch.Account.LoginDialog -->
 

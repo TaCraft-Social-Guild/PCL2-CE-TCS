@@ -328,6 +328,24 @@ public static class ModMain
 
         public string AuthServerDefault = "";
         public IReadOnlyDictionary<string, string>? AuthServerPresets;
+
+        /// <summary>
+        ///     验证服务器弹窗：用户是否选择了「网页快捷登录」。
+        /// </summary>
+        public bool WebQuickLogin;
+    }
+
+    /// <summary>
+    ///     验证服务器弹窗的结果。取消时为 <c>null</c>。
+    /// </summary>
+    public sealed class AuthServerDialogResult
+    {
+        public string Server { get; init; } = string.Empty;
+
+        /// <summary>
+        ///     用户点击的是「网页快捷登录」，此时 <see cref="Server" /> 是网页登录要用的站点地址。
+        /// </summary>
+        public bool WebQuickLogin { get; init; }
     }
 
     public enum MyMsgBoxType
@@ -577,8 +595,8 @@ public static class ModMain
         return converter.Result?.ToString();
     }
 
-    public static string MyMsgBoxAuthServer(string defaultServer, IReadOnlyDictionary<string, string> presets,
-        string? title = null)
+    public static AuthServerDialogResult? MyMsgBoxAuthServer(string defaultServer,
+        IReadOnlyDictionary<string, string> presets, string? title = null)
     {
         var converter = new MyMsgBoxConverter
         {
@@ -601,7 +619,10 @@ public static class ModMain
         {
             ComponentDispatcher.PopModal();
         }
-        return converter.Result?.ToString() ?? string.Empty;
+
+        if (converter.Result is not string server || string.IsNullOrWhiteSpace(server))
+            return null;
+        return new AuthServerDialogResult { Server = server, WebQuickLogin = converter.WebQuickLogin };
     }
 
     /// <summary>

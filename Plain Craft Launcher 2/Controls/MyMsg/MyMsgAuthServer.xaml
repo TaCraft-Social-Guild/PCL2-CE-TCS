@@ -30,7 +30,9 @@
             <my:MyComboBox Grid.Row="4" x:Name="ComboServer" Height="28" IsEditable="True"
                            IsTextSearchEnabled="False" Margin="7,0,7,12" />
             <StackPanel Grid.Row="5" VerticalAlignment="Top" HorizontalAlignment="Right"
-                        Margin="150,14,8,0" Orientation="Horizontal">
+                        Margin="7,14,8,0" Orientation="Horizontal">
+                <my:MyButton ColorType="Normal" x:Name="BtnWebLogin" Margin="12,0,0,0"
+                             TextPadding="7" Padding="5,0" Click="BtnWebLogin_Click" />
                 <my:MyButton ColorType="Normal" x:Name="Btn1" Margin="12,0,0,0"
                              TextPadding="7" Padding="5,0" Click="Btn1_Click" />
                 <my:MyButton ColorType="Normal" x:Name="Btn2" Margin="12,0,0,0"

@@ -24,6 +24,7 @@ public partial class MyMsgAuthServer
         LabTitle.Text = converter.Title;
         Btn1.Text = converter.Button1;
         Btn2.Text = converter.Button2;
+        BtnWebLogin.Text = Lang.Text("Launch.Account.Auth.WebQuickLogin");
         ComboServer.Text = converter.AuthServerDefault;
         foreach (var preset in converter.AuthServerPresets ?? new Dictionary<string, string>())
             ComboServer.Items.Add(new MyComboBoxItem { Content = preset.Key, Tag = preset.Value });
@@ -79,6 +80,25 @@ public partial class MyMsgAuthServer
         if (_converter.IsExited) return;
         _converter.IsExited = true;
         _converter.Result = null;
+        _Close();
+    }
+
+    /// <summary>
+    ///     TCS 定制：网页快捷登录。带着当前填写的验证服务器去皮肤站完成登录，不再需要密码。
+    /// </summary>
+    private void BtnWebLogin_Click(object sender, MouseButtonEventArgs e)
+    {
+        if (_converter.IsExited) return;
+        var server = ComboServer.Text?.Trim();
+        if (string.IsNullOrWhiteSpace(server) || !server.IsMatch(RegexPatterns.HttpUri))
+        {
+            HintService.Hint(Lang.Text("Launch.Account.Auth.InvalidServer"), HintType.Error);
+            return;
+        }
+
+        _converter.IsExited = true;
+        _converter.WebQuickLogin = true;
+        _converter.Result = server;
         _Close();
     }
 

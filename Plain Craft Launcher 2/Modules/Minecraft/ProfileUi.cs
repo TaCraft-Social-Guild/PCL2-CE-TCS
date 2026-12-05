@@ -207,14 +207,21 @@ public static class ProfileUi
         };
         if (type == ModLaunch.McLoginType.Auth)
         {
-            string? server = null;
-            ModBase.RunInUiWait(() => server = ModMain.MyMsgBoxAuthServer(
+            ModMain.AuthServerDialogResult? selection = null;
+            ModBase.RunInUiWait(() => selection = ModMain.MyMsgBoxAuthServer(
                 PageLoginAuth.DefaultAuthServer, PageLoginAuth.PredefinedAuthServers));
-            if (string.IsNullOrWhiteSpace(server))
+            if (selection is null)
             {
                 ProfileService.IsCreatingProfile = false;
                 return;
             }
+            if (selection.WebQuickLogin)
+            {
+                // TCS 定制：网页快捷登录，由 ModTcsWebLogin 在后台完成登录并创建档案
+                ModTcsWebLogin.Start(selection.Server);
+                return;
+            }
+            var server = selection.Server;
             PageLoginAuth.draggedAuthServerOAuthSupported =
                 PageLoginAuth.IsOAuthSupportedAsync(server).GetAwaiter().GetResult();
             PageLoginAuth.draggedAuthServer = server;
