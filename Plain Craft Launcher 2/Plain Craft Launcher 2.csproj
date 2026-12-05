@@ -24,9 +24,9 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <ApplicationManifest>app.manifest</ApplicationManifest>
         <ApplicationIcon>Images\icon-blue-tcs.ico</ApplicationIcon>
-        <AssemblyTitle>TCS 客户端启动器</AssemblyTitle>
+        <AssemblyTitle>Plain Craft Launcher TCS</AssemblyTitle>
         <Description>Minecraft 启动器 (TCS 服务器定制版，基于 PCL Community Edition / 原作者: 龙腾猫跃)</Description>
-        <Product>TCS 客户端启动器</Product>
+        <Product>Plain Craft Launcher TCS</Product>
         <Copyright>Copyright © 龙腾猫跃 2016. All Rights Reserved. (TCS 服务器定制)</Copyright>
         <AssemblyVersion>2.15.1.0</AssemblyVersion>
         <FileVersion>2.15.1.0</FileVersion>
