@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using PCL.Core.App;
@@ -271,7 +271,7 @@ public static class UpdateManager
     public static void ShowCEAnnounce()
     {
             // TCS：版本说明只在第一次启动展示一次
-            var tcsNoticeFlag = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "PCLCE", ".tcs-notice-shown");
+            var tcsNoticeFlag = Path.Combine(Paths.SharedData, ".tcs-notice-shown");
             if (File.Exists(tcsNoticeFlag)) return;
             try { File.WriteAllText(tcsNoticeFlag, DateTime.Now.ToString("s")); } catch { }
         ModMain.MyMsgBox(Lang.Text("Update.CommunityNotice.Body"),

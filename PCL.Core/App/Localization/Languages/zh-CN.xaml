@@ -1618,6 +1618,8 @@
     <sys:String x:Key="Launch.Account.ProfileSkin.EditUsername">修改玩家名</sys:String>
     <sys:String x:Key="Launch.Account.ProfileSkin.PasswordUnsupported">当前档案不支持修改密码！</sys:String>
     <sys:String x:Key="Launch.Account.ProfileSkin.RefreshSkin">刷新头像</sys:String>
+    <sys:String x:Key="Launch.Account.ProfileSkin.RefreshAvatar">刷新头像</sys:String>
+    <sys:String x:Key="Launch.Account.ProfileSkin.RefreshAvatar.Done">头像已刷新</sys:String>
     <sys:String x:Key="Launch.Account.ProfileSkin.SaveSkin">保存皮肤</sys:String>
     <sys:String x:Key="Launch.Account.ProfileSkin.SkinUnsupported">当前档案不支持修改皮肤！</sys:String>
     <sys:String x:Key="Launch.Account.ProfileSkin.SkinsAndCapes">皮肤与披风</sys:String>
@@ -3084,6 +3086,7 @@
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Mod">模组</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.ModUpdate">模组更新</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.ModUpdate.ToolTip">禁止在模组管理页面更新模组。</sys:String>
+    <sys:String x:Key="Setup.Ui.FeatureHide.Item.OnlinePlayers">在线人数</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.ResourcePack">资源包</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Save">存档</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Schematic">投影原理图</sys:String>
@@ -3091,6 +3094,7 @@
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Server">服务器</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Settings">设置</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Shader">光影包</sys:String>
+    <sys:String x:Key="Setup.Ui.FeatureHide.Item.SkinLibrary">皮肤库</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Toolbox">百宝箱</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Tools">工具</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Ui">个性化</sys:String>
@@ -3303,6 +3307,46 @@
     <sys:String x:Key="Tools.Left.Multiplayer">联机</sys:String>
     <sys:String x:Key="Tools.Left.Utilities">奇妙小工具</sys:String>
     <sys:String x:Key="Tools.Left.Utilities.Title">百宝箱</sys:String>
+
+    <!-- Tools.Skin -->
+
+    <sys:String x:Key="Tools.Left.SkinLibrary">皮肤库</sys:String>
+    <sys:String x:Key="Tools.Skin.Accounts">账户</sys:String>
+    <sys:String x:Key="Tools.Skin.AddAccount">添加账户</sys:String>
+    <sys:String x:Key="Tools.Skin.AddAccount.LaunchPage">正版与第三方账号需要登录，已切回启动页，点那里的「＋」按提示添加</sys:String>
+    <sys:String x:Key="Tools.Skin.Apply.Offline">已应用到离线账号「{0}」，游戏内需要安装 CustomSkinLoader 才能看到皮肤</sys:String>
+    <sys:String x:Key="Tools.Skin.Apply.Offline.NoInstance">已记录到离线账号「{0}」，但没有选中实例，没能写进游戏目录</sys:String>
+    <sys:String x:Key="Tools.Skin.Apply.Offline.NoCsl">已应用到离线账号「{0}」，但没找到装了 CustomSkinLoader 的实例，游戏内看不到皮肤</sys:String>
+    <sys:String x:Key="Tools.Skin.Apply.Offline.OtherInstances">已应用到离线账号「{0}」，但当前实例没装 CustomSkinLoader；已经写进另外 {1} 个装了它的实例</sys:String>
+    <sys:String x:Key="Tools.Skin.Capes.Current">当前使用</sys:String>
+    <sys:String x:Key="Tools.Skin.Capes.Empty">这个账号没有可用的披风</sys:String>
+    <sys:String x:Key="Tools.Skin.Capes.Hint">点一下披风即可切换，改动会立即同步到账号。</sys:String>
+    <sys:String x:Key="Tools.Skin.Capes.LoadFailed">获取披风列表失败，请稍后重试</sys:String>
+    <sys:String x:Key="Tools.Skin.Capes.Loading">正在获取披风列表…</sys:String>
+    <sys:String x:Key="Tools.Skin.Capes.None">不显示披风</sys:String>
+    <sys:String x:Key="Tools.Skin.Capes.Title">披风</sys:String>
+    <sys:String x:Key="Tools.Skin.Capes.Unsupported">只有正版账号支持在启动器里切换披风，第三方 / 离线账号请到皮肤站更换。</sys:String>
+    <sys:String x:Key="Tools.Skin.Change">更换皮肤</sys:String>
+    <sys:String x:Key="Tools.Skin.Current">当前皮肤</sys:String>
+    <sys:String x:Key="Tools.Skin.Drag3D">按住左键拖动可以旋转查看各个面</sys:String>
+    <sys:String x:Key="Tools.Skin.Error.OperationFailed">操作失败，请查看日志获取详细信息</sys:String>
+    <sys:String x:Key="Tools.Skin.Hint.Auth">第三方验证账号的皮肤由皮肤站管理，暂不支持在启动器里更换。</sys:String>
+    <sys:String x:Key="Tools.Skin.Hint.Ms">正版账号可以直接在启动器里更换皮肤，也可以切换已有披风。</sys:String>
+    <sys:String x:Key="Tools.Skin.Hint.Offline">离线账号可以从皮肤库选皮肤，游戏内需要安装 CustomSkinLoader 才能显示。</sys:String>
+    <sys:String x:Key="Tools.Skin.Import">导入皮肤</sys:String>
+    <sys:String x:Key="Tools.Skin.Import.Failed">导入皮肤失败</sys:String>
+    <sys:String x:Key="Tools.Skin.Import.Success">已导入皮肤：{0}</sys:String>
+    <sys:String x:Key="Tools.Skin.Library.Apply">应用</sys:String>
+    <sys:String x:Key="Tools.Skin.Library.Delete">删除</sys:String>
+    <sys:String x:Key="Tools.Skin.Library.Delete.Confirm">确定要从皮肤库里删除「{0}」吗？</sys:String>
+    <sys:String x:Key="Tools.Skin.Library.Delete.Title">删除皮肤</sys:String>
+    <sys:String x:Key="Tools.Skin.Library.Empty">皮肤库还是空的，点「导入皮肤」把喜欢的皮肤收进来。</sys:String>
+    <sys:String x:Key="Tools.Skin.Library.Title">皮肤库</sys:String>
+    <sys:String x:Key="Tools.Skin.NeedMs">请先选择一个正版账号</sys:String>
+    <sys:String x:Key="Tools.Skin.NoProfile">还没有选择账户</sys:String>
+    <sys:String x:Key="Tools.Skin.OpenFolder">打开皮肤库文件夹</sys:String>
+    <sys:String x:Key="Tools.Skin.Refresh">刷新</sys:String>
+    <sys:String x:Key="Tools.Skin.Unsupported">第三方 / 离线账号暂不支持在启动器里更换皮肤</sys:String>
 
     <!-- Tools.GameLink -->
 

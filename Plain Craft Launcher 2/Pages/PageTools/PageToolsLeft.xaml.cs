@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 using PCL.Core.App;
 
@@ -24,6 +24,7 @@ public partial class PageToolsLeft
         var hide = Config.Preference.Hide;
 
         if (ItemTest.Checked && hide.ToolsTest) isHiddenPage = true;
+        if (ItemSkin.Checked && hide.ToolsSkin) isHiddenPage = true;
         if (PageSetupUI.HiddenForceShow)
             isHiddenPage = false;
         // 若页面错误，或尚未加载，则继续
@@ -35,8 +36,11 @@ public partial class PageToolsLeft
         // 选择第一个未被禁用的子页面
         if (isPageSwitched)
             return;
-        // TCS 定制：联机子页面已移除，工具页固定显示「百宝箱」
-        ItemTest.SetChecked(true, false, false);
+        // TCS 定制：百宝箱被隐藏时优先显示皮肤库
+        if (hide.ToolsTest && !hide.ToolsSkin)
+            ItemSkin.SetChecked(true, false, false);
+        else
+            ItemTest.SetChecked(true, false, false);
     }
 
     private void PageOtherLeft_Unloaded(object sender, RoutedEventArgs e)
@@ -80,11 +84,28 @@ public partial class PageToolsLeft
                     ModMain.frmToolsTest = new PageToolsTest();
                 return ModMain.frmToolsTest;
             }
+            case FormMain.PageSubType.ToolsSkin:
+            {
+                if (ModMain.frmToolsSkin is null)
+                    ModMain.frmToolsSkin = new PageToolsSkin();
+                return ModMain.frmToolsSkin;
+            }
             default:
             {
                 throw new Exception("未知的更多子页面种类：" + (int)targetID);
             }
         }
+    }
+
+    /// <summary>
+    ///     TCS 定制：让外部（例如启动页的皮肤按钮）直接落到「皮肤库」子页面。
+    /// </summary>
+    public void JumpToSkinLibrary()
+    {
+        isPageSwitched = true;
+        pageID = FormMain.PageSubType.ToolsSkin;
+        ItemTest.SetChecked(false, false, false);
+        ItemSkin.SetChecked(true, false, false);
     }
 
     /// <summary>

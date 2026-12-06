@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using PCL.Core.Utils.OS;
 using Special = System.Environment.SpecialFolder;
 
@@ -64,17 +65,22 @@ public static class Paths
     static Paths()
     {
 #if DEBUG
-        const string name = "PCLCE_Debug";
+        const string name = "PCL TCS Debug";
+        const string legacyName = "PCLCE_Debug";
         const string oldName = ".PCLCEDebug";
 #else
-        const string name = "PCLCE";
+        const string name = "PCL TCS";
+        const string legacyName = "PCLCE";
         const string oldName = ".PCLCE";
 #endif
         // fill paths
         _data = Path.Combine(DefaultDirectory, "PCL");
-        _sharedData = GetSpecialPath(Special.ApplicationData, name);
-        _sharedLocalData = GetSpecialPath(Special.LocalApplicationData, name);
-        _temp = Path.Combine(Path.GetTempPath(), name);
+        var defaultSharedData = GetSpecialPath(Special.ApplicationData, name);
+        var defaultSharedLocalData = GetSpecialPath(Special.LocalApplicationData, name);
+        var defaultTemp = Path.Combine(Path.GetTempPath(), name);
+        _sharedData = defaultSharedData;
+        _sharedLocalData = defaultSharedLocalData;
+        _temp = defaultTemp;
         OldSharedData = GetSpecialPath(Special.ApplicationData, oldName);
 #if DEBUG
         // read environment variables
@@ -83,10 +89,47 @@ public static class Paths
         EnvironmentInterop.ReadVariable("PCL_PATH_LOCAL", ref _sharedLocalData);
         EnvironmentInterop.ReadVariable("PCL_PATH_TEMP", ref _temp);
 #endif
+        // 旧版本的数据目录叫 PCLCE，这里搬一次，避免升级后账号、皮肤和缓存丢失
+        if (string.Equals(_sharedData, defaultSharedData, StringComparison.OrdinalIgnoreCase))
+            MigrateDirectory(GetSpecialPath(Special.ApplicationData, legacyName), _sharedData);
+        if (string.Equals(_sharedLocalData, defaultSharedLocalData, StringComparison.OrdinalIgnoreCase))
+            MigrateDirectory(GetSpecialPath(Special.LocalApplicationData, legacyName), _sharedLocalData);
+        if (string.Equals(_temp, defaultTemp, StringComparison.OrdinalIgnoreCase))
+            MigrateDirectory(Path.Combine(Path.GetTempPath(), legacyName), _temp);
         // create directories
         Directory.CreateDirectory(_data);
         Directory.CreateDirectory(_sharedData);
         Directory.CreateDirectory(_sharedLocalData);
         Directory.CreateDirectory(_temp);
+    }
+
+    /// <summary>目录里是否有内容（不存在或为空都算没有）。</summary>
+    private static bool HasData(string path)
+    {
+        try
+        {
+            return Directory.Exists(path) && Directory.EnumerateFileSystemEntries(path).Any();
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    /// <summary>把旧目录整个搬到新目录；新目录已经有内容时不动。</summary>
+    private static void MigrateDirectory(string oldPath, string newPath)
+    {
+        try
+        {
+            if (string.Equals(oldPath, newPath, StringComparison.OrdinalIgnoreCase)) return;
+            if (!HasData(oldPath)) return;
+            if (HasData(newPath)) return;
+            if (Directory.Exists(newPath)) Directory.Delete(newPath, true);
+            Directory.Move(oldPath, newPath);
+        }
+        catch
+        {
+            // 迁移失败就按新目录继续，不阻塞启动
+        }
     }
 }

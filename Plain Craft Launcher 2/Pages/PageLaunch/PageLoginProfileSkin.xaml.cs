@@ -1,3 +1,4 @@
+using System.IO;
 using System.Windows;
 using System.Windows.Input;
 using PCL.Core.App.Localization;
@@ -17,6 +18,7 @@ public partial class PageLoginProfileSkin
         PanData.MouseLeave += HidePanel;
         BtnSkin.Click += BtnSkin_Click;
         BtnEdit.Click += BtnEdit_Click;
+        BtnAvatarRefresh.Click += BtnAvatarRefresh_Click;
         BtnSelect.Click += ChangeProfile;
     }
 
@@ -77,7 +79,31 @@ public partial class PageLoginProfileSkin
     // 皮肤与披风子菜单
     private void BtnSkin_Click(object sender, EventArgs e)
     {
-        BtnSkin.ContextMenu.IsOpen = true;
+        // TCS 定制：点一下直接跳到工具页的皮肤库，不再弹子菜单
+        BtnSkin.ContextMenu.IsOpen = false;
+        ModMain.frmToolsLeft ??= new PageToolsLeft();
+        ModMain.frmToolsLeft.JumpToSkinLibrary();
+        ModMain.frmMain.PageChange(FormMain.PageType.Tools);
+    }
+
+    // 刷新头像
+    private void BtnAvatarRefresh_Click(object sender, EventArgs e)
+    {
+        var profile = ProfileService.Current;
+        if (profile is null) return;
+        // 删掉头像缓存，Reload 时会重新拉皮肤并重写头像
+        try
+        {
+            var head = Path.Combine(ModBase.pathTemp, "Cache", "Skin", "Head", profile.SkinHeadId + ".png");
+            if (File.Exists(head)) File.Delete(head);
+        }
+        catch
+        {
+            // 缓存删不掉也继续刷新
+        }
+
+        Reload();
+        HintService.Hint(Lang.Text("Launch.Account.ProfileSkin.RefreshAvatar.Done"), HintType.Success);
     }
 
     // 账号信息子菜单

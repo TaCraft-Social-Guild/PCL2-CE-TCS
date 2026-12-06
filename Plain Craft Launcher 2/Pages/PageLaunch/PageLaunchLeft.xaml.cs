@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -937,12 +937,36 @@ public partial class PageLaunchLeft
             if (ModMain.frmLoginProfileSkin is not null && ModMain.frmLoginProfileSkin.Skin is not null)
                 ModMain.frmLoginProfileSkin.Skin.Clear();
         });
-        data.output = ModBase.pathImage + "Skins/" + ModSkin.McSkinSex(data.input[1]) + ".png";
+        // TCS 定制：离线账号在皮肤库里选过本地皮肤时优先显示它
+        var currentProfile = ProfileService.Current;
+        var offlineSkin = currentProfile is null ? null : ModSkinLibrary.GetOfflineSkin(currentProfile);
+        data.output = offlineSkin is null
+            ? ModBase.pathImage + "Skins/" + ModSkin.McSkinSex(data.input[1]) + ".png"
+            : SkinLegacyCacheCopy(currentProfile, offlineSkin);
         // 刷新显示
         if (ModMain.frmLoginProfileSkin is not null && ReferenceEquals(ModMain.frmLoginProfileSkin.Skin.loader, data))
             ModBase.RunInUi(() => ModMain.frmLoginProfileSkin.Skin.Load());
         else if (!data.IsAborted) // 如果已经中断，Input 也被清空，就不会再次刷新
             data.input = null; // 清空输入，因为皮肤实际上没有被渲染，如果不清空切换到页面的 Start 会由于输入相同而不渲染
+    }
+
+    /// <summary>
+    ///     TCS 定制：把离线账号的本地皮肤复制到皮肤缓存目录再交给皮肤控件。
+    ///     皮肤控件会根据路径里的 “Skin\” 推出头像缓存文件名，直接传皮肤库的路径会算错。
+    /// </summary>
+    private static string SkinLegacyCacheCopy(McProfile profile, string skinFile)
+    {
+        var cacheDir = Path.Combine(ModBase.pathTemp, "Cache", "Skin");
+        Directory.CreateDirectory(cacheDir);
+        var cached = Path.Combine(cacheDir, "offline-" + profile.ProfileId + ".png");
+        if (!File.Exists(cached) ||
+            File.GetLastWriteTimeUtc(cached) != File.GetLastWriteTimeUtc(skinFile))
+        {
+            File.Copy(skinFile, cached, true);
+            File.SetLastWriteTimeUtc(cached, File.GetLastWriteTimeUtc(skinFile));
+        }
+
+        return cached;
     }
 
     // Authlib-Injector 皮肤

@@ -63,6 +63,12 @@
                         </ContextMenu>
                     </local:MyIconButton.ContextMenu>
                 </local:MyIconButton>
+                <local:MyIconButton Height="24" Margin="0,0,9,0" x:Name="BtnAvatarRefresh"
+                                    ToolTip="{DynamicResource Launch.Account.ProfileSkin.RefreshAvatar}"
+                                    ToolTipService.Placement="Center" ToolTipService.VerticalOffset="35"
+                                    ToolTipService.HorizontalOffset="1" ToolTipService.InitialShowDelay="50"
+                                    LogoScale="1.0"
+                                    SvgIcon="lucide/refresh-cw" />
                 <local:MyIconButton Height="24" x:Name="BtnSelect" Margin="0,0,0,0" Click="ChangeProfile"
                                     ToolTip="{DynamicResource Launch.Account.ProfileSkin.SwitchProfile}"
                                     ToolTipService.Placement="Center" ToolTipService.VerticalOffset="35"

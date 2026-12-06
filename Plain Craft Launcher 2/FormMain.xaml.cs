@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.IO;
 using System.Net;
 using System.Runtime.InteropServices;
@@ -60,6 +60,18 @@ public partial class FormMain
     // TCS：在左侧引导栏底部叠加显示在线玩家数
     private System.Windows.Controls.TextBlock TcsNavOnlineBubble;
     private System.Windows.Shapes.Ellipse TcsNavOnlineDot;
+    private System.Windows.Controls.Border TcsNavOnlineBorder;
+
+    /// <summary>
+    ///     TCS 定制：按「设置 - 个性化 - 功能隐藏」里的开关显示或隐藏左下角的在线玩家数。
+    /// </summary>
+    public void TcsSetOnlineBubbleVisible(bool visible)
+    {
+        if (TcsNavOnlineBorder is null) return;
+        TcsNavOnlineBorder.Visibility =
+            visible ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
+        if (visible) _ = TcsRefreshOnlineAsync();
+    }
 
     private void TcsInjectNavOnlineBubble()
     {
@@ -98,9 +110,14 @@ public partial class FormMain
             // TCS：优先插入到左侧导航容器里（自动水平居中）
             var navStack = (this.FindName("BtnTitleSelect1") as System.Windows.FrameworkElement)?.Parent as System.Windows.Controls.Panel;
             var navHost = (navStack?.Parent as System.Windows.Controls.Panel) ?? navStack;
+            TcsNavOnlineBorder = border;
             if (navHost != null) { navHost.Children.Add(border); }
             else { root.Children.Add(border); }
-            _ = TcsRefreshOnlineAsync();
+            // 按「功能隐藏」里的设置决定初始是否显示
+            if (PCL.Core.App.Config.Preference.Hide.OnlinePlayers)
+                border.Visibility = System.Windows.Visibility.Collapsed;
+            else
+                _ = TcsRefreshOnlineAsync();
             var tm = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(60) };
             tm.Tick += async (_, _) => await TcsRefreshOnlineAsync();
             tm.Start();
@@ -110,6 +127,7 @@ public partial class FormMain
 
     private async System.Threading.Tasks.Task TcsRefreshOnlineAsync()
     {
+        if (TcsNavOnlineBorder is { Visibility: not System.Windows.Visibility.Visible }) return;
         try
         {
             var url = "https://www.tcscraft.com/assets/nocompile/kighzusjuzh.json?t=" + DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
@@ -1564,6 +1582,7 @@ public partial class FormMain
         SetupLauncherLanguage = 11,
 
         ToolsGameLink = 1,
+        ToolsSkin = 2,
         ToolsTest = 3,
 
         VersionOverall = 0,

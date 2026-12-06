@@ -1,4 +1,4 @@
-﻿using PCL.Core.App.Configuration;
+using PCL.Core.App.Configuration;
 
 namespace PCL.Core.App;
 
@@ -435,6 +435,8 @@ public static partial class Config
             // 主界面：联机 / 游戏选项（TCS 定制新增）
             [ConfigItem<bool>("UiHiddenPageLink", false, ConfigSource.Local)] public partial bool PageLink { get; set; }
             [ConfigItem<bool>("UiHiddenPageGameOptions", false, ConfigSource.Local)] public partial bool PageGameOptions { get; set; }
+            // TCS 定制：主界面左下角的在线玩家数
+            [ConfigItem<bool>("UiHiddenOnlinePlayers", false, ConfigSource.Local)] public partial bool OnlinePlayers { get; set; }
 
             // 子页面 设置
             [ConfigItem<bool>("UiHiddenSetupLaunch", false, ConfigSource.Local)] public partial bool SetupLaunch { get; set; }
@@ -452,6 +454,8 @@ public static partial class Config
             // 子页面 工具
             [ConfigItem<bool>("UiHiddenToolsGameLink", false, ConfigSource.Local)] public partial bool ToolsGameLink { get; set; } // 新增
             [ConfigItem<bool>("UiHiddenToolsTest", false, ConfigSource.Local)] public partial bool ToolsTest { get; set; } // 新增
+            // TCS 定制：皮肤库子页面
+            [ConfigItem<bool>("UiHiddenToolsSkin", false, ConfigSource.Local)] public partial bool ToolsSkin { get; set; }
 
             // 子页面 实例设置
             [ConfigItem<bool>("UiHiddenVersionEdit", false, ConfigSource.Local)] public partial bool InstanceEdit { get; set; }

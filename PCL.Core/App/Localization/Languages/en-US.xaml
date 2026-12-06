@@ -1618,6 +1618,8 @@
     <sys:String x:Key="Launch.Account.ProfileSkin.EditUsername">Edit username</sys:String>
     <sys:String x:Key="Launch.Account.ProfileSkin.PasswordUnsupported">This profile does not support changing the password!</sys:String>
     <sys:String x:Key="Launch.Account.ProfileSkin.RefreshSkin">Refresh</sys:String>
+    <sys:String x:Key="Launch.Account.ProfileSkin.RefreshAvatar">Refresh avatar</sys:String>
+    <sys:String x:Key="Launch.Account.ProfileSkin.RefreshAvatar.Done">Avatar refreshed</sys:String>
     <sys:String x:Key="Launch.Account.ProfileSkin.SaveSkin">Save skin</sys:String>
     <sys:String x:Key="Launch.Account.ProfileSkin.SkinUnsupported">This profile does not support changing the skin!</sys:String>
     <sys:String x:Key="Launch.Account.ProfileSkin.SkinsAndCapes">Skins and capes</sys:String>
@@ -3084,6 +3086,7 @@
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Mod">Mod</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.ModUpdate">Mod updates</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.ModUpdate.ToolTip">Prohibit mod updates on the mod management page.</sys:String>
+    <sys:String x:Key="Setup.Ui.FeatureHide.Item.OnlinePlayers">Online players</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.ResourcePack">Resource packs</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Save">Saves</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Schematic">Schematics</sys:String>
@@ -3091,6 +3094,7 @@
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Server">Servers</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Settings">Settings</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Shader">Shaders</sys:String>
+    <sys:String x:Key="Setup.Ui.FeatureHide.Item.SkinLibrary">Skin library</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Toolbox">Toolbox</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Tools">Tools</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Ui">Personalization</sys:String>
@@ -3303,6 +3307,46 @@
     <sys:String x:Key="Tools.Left.Multiplayer">Multiplayer</sys:String>
     <sys:String x:Key="Tools.Left.Utilities">Utilities</sys:String>
     <sys:String x:Key="Tools.Left.Utilities.Title">Toolbox</sys:String>
+
+    <!-- Tools.Skin -->
+
+    <sys:String x:Key="Tools.Left.SkinLibrary">Skin library</sys:String>
+    <sys:String x:Key="Tools.Skin.Accounts">Accounts</sys:String>
+    <sys:String x:Key="Tools.Skin.AddAccount">Add account</sys:String>
+    <sys:String x:Key="Tools.Skin.AddAccount.LaunchPage">Microsoft and third-party accounts need a sign-in. Switched to the Launch page, click \u201c+\u201d there to add one.</sys:String>
+    <sys:String x:Key="Tools.Skin.Apply.Offline">Applied to offline profile “{0}”. CustomSkinLoader is required in-game to see the skin.</sys:String>
+    <sys:String x:Key="Tools.Skin.Apply.Offline.NoInstance">Saved for offline profile “{0}”, but no instance is selected so it was not written to the game folder.</sys:String>
+    <sys:String x:Key="Tools.Skin.Apply.Offline.NoCsl">Applied to offline profile “{0}”, but no instance with CustomSkinLoader was found, so the skin will not show in-game.</sys:String>
+    <sys:String x:Key="Tools.Skin.Apply.Offline.OtherInstances">Applied to offline profile “{0}”, but this instance has no CustomSkinLoader. Written to {1} other instance(s) that have it.</sys:String>
+    <sys:String x:Key="Tools.Skin.Capes.Current">In use</sys:String>
+    <sys:String x:Key="Tools.Skin.Capes.Empty">This account has no capes.</sys:String>
+    <sys:String x:Key="Tools.Skin.Capes.Hint">Click a cape to switch; the change is applied to your account immediately.</sys:String>
+    <sys:String x:Key="Tools.Skin.Capes.LoadFailed">Failed to fetch the cape list, please try again later.</sys:String>
+    <sys:String x:Key="Tools.Skin.Capes.Loading">Fetching capes…</sys:String>
+    <sys:String x:Key="Tools.Skin.Capes.None">No cape</sys:String>
+    <sys:String x:Key="Tools.Skin.Capes.Title">Capes</sys:String>
+    <sys:String x:Key="Tools.Skin.Capes.Unsupported">Only Microsoft accounts can switch capes here; for third-party / offline accounts please use the skin site.</sys:String>
+    <sys:String x:Key="Tools.Skin.Change">Change skin</sys:String>
+    <sys:String x:Key="Tools.Skin.Current">Current skin</sys:String>
+    <sys:String x:Key="Tools.Skin.Drag3D">Hold the left mouse button and drag to rotate the model.</sys:String>
+    <sys:String x:Key="Tools.Skin.Error.OperationFailed">The operation failed, check the logs for details.</sys:String>
+    <sys:String x:Key="Tools.Skin.Hint.Auth">Skins of third-party accounts are managed by the skin site and cannot be changed here yet.</sys:String>
+    <sys:String x:Key="Tools.Skin.Hint.Ms">Microsoft accounts can change skin and switch capes right here.</sys:String>
+    <sys:String x:Key="Tools.Skin.Hint.Offline">Offline profiles can pick a skin from the skin library. CustomSkinLoader is required in-game to see it.</sys:String>
+    <sys:String x:Key="Tools.Skin.Import">Import skin</sys:String>
+    <sys:String x:Key="Tools.Skin.Import.Failed">Failed to import the skin.</sys:String>
+    <sys:String x:Key="Tools.Skin.Import.Success">Skin imported: {0}</sys:String>
+    <sys:String x:Key="Tools.Skin.Library.Apply">Apply</sys:String>
+    <sys:String x:Key="Tools.Skin.Library.Delete">Delete</sys:String>
+    <sys:String x:Key="Tools.Skin.Library.Delete.Confirm">Remove "{0}" from the skin library?</sys:String>
+    <sys:String x:Key="Tools.Skin.Library.Delete.Title">Delete skin</sys:String>
+    <sys:String x:Key="Tools.Skin.Library.Empty">The skin library is empty. Use "Import skin" to add some.</sys:String>
+    <sys:String x:Key="Tools.Skin.Library.Title">Skin library</sys:String>
+    <sys:String x:Key="Tools.Skin.NeedMs">Please select a Microsoft account first.</sys:String>
+    <sys:String x:Key="Tools.Skin.NoProfile">No account selected.</sys:String>
+    <sys:String x:Key="Tools.Skin.OpenFolder">Open skin library folder</sys:String>
+    <sys:String x:Key="Tools.Skin.Refresh">Refresh</sys:String>
+    <sys:String x:Key="Tools.Skin.Unsupported">Third-party / offline accounts cannot change skins here yet.</sys:String>
 
     <!-- Tools.GameLink -->
 

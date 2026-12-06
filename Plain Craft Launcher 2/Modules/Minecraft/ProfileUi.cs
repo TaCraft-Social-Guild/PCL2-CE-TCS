@@ -458,19 +458,51 @@ public static class ProfileUi
             Interlocked.Exchange(ref _isMsSkinChanging, 0);
             return;
         }
-        var profileId = profile.ProfileId;
+
         if (ModLaunch.mcLoginLoader.State == ModBase.LoadState.Failed)
         {
             Interlocked.Exchange(ref _isMsSkinChanging, 0);
             HintService.Hint(Lang.Text("Launch.Skin.Change.LoginFailed"), HintType.Error);
             return;
         }
+
         var skinInfo = ModSkin.McSkinSelect();
         if (!skinInfo.IsVaild)
         {
             Interlocked.Exchange(ref _isMsSkinChanging, 0);
             return;
         }
+
+        _UploadSkinMs(skinInfo.LocalFile, skinInfo.IsSlim, profile.ProfileId);
+    }
+
+    /// <summary>
+    ///     把指定的皮肤文件上传到当前正版账号（皮肤库等页面复用）。
+    /// </summary>
+    public static void ApplySkinMs(string localFile, bool isSlim)
+    {
+        if (Interlocked.Exchange(ref _isMsSkinChanging, 1) != 0)
+        {
+            HintService.Hint(Lang.Text("Launch.Skin.Change.Busy"));
+            return;
+        }
+
+        var profile = ProfileService.Current;
+        if (profile?.ProfileType != ProfileType.Microsoft)
+        {
+            Interlocked.Exchange(ref _isMsSkinChanging, 0);
+            HintService.Hint(Lang.Text("Tools.Skin.NeedMs"), HintType.Warning);
+            return;
+        }
+
+        _UploadSkinMs(localFile, isSlim, profile.ProfileId);
+    }
+
+    /// <summary>
+    ///     上传皮肤的实际实现。调用前必须已经占用 <see cref="_isMsSkinChanging" />。
+    /// </summary>
+    private static void _UploadSkinMs(string localFile, bool isSlim, string profileId)
+    {
         HintService.Hint(Lang.Text("Launch.Skin.Change.Starting"));
         ModBase.RunInNewThread(() =>
         {
@@ -487,8 +519,8 @@ public static class ProfileUi
                                         ?? throw new InvalidOperationException("Microsoft profile no longer exists.");
                     using var contents = new MultipartFormDataContent
                     {
-                        { new StringContent(skinInfo.IsSlim ? "slim" : "classic"), "variant" },
-                        { new ByteArrayContent(ModBase.ReadFileBytes(skinInfo.LocalFile)), "file", ModBase.GetFileNameFromPath(skinInfo.LocalFile) }
+                        { new StringContent(isSlim ? "slim" : "classic"), "variant" },
+                        { new ByteArrayContent(ModBase.ReadFileBytes(localFile)), "file", ModBase.GetFileNameFromPath(localFile) }
                     };
                     var result = Requester.Fetch("https://api.minecraftservices.com/minecraft/profile/skins", new FetchParam
                     {

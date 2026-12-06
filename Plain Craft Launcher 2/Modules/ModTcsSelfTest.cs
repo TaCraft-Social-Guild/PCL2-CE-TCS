@@ -335,10 +335,9 @@ public static class ModTcsSelfTest
             // 9j. 回归：整合包自带「精简 options.txt」（缺键）或首次启动（无文件）时都必须真的写入
             try
             {
-                // 用正式档（%APPDATA%\PCLCE\game-options.json）里的真实自定义项做样本
+                // 用正式档（数据目录下的 game-options.json）里的真实自定义项做样本
                 ModGameOptions.Overrides.Clear();
-                var releaseOptions = Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "PCLCE", "game-options.json");
+                var releaseOptions = Path.Combine(Paths.SharedData, "game-options.json");
                 if (File.Exists(releaseOptions))
                     foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(
                                  ModBase.ReadFile(releaseOptions),

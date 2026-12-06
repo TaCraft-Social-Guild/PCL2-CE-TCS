@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -122,6 +122,7 @@ public partial class PageSetupUI
             CheckHiddenPageTools.Checked = uiHidden.PageTools;
             CheckHiddenPageLink.Checked = uiHidden.PageLink;
             CheckHiddenPageGameOptions.Checked = uiHidden.PageGameOptions;
+            CheckHiddenOnlinePlayers.Checked = uiHidden.OnlinePlayers;
 
             // 子页面 设置
             CheckHiddenSetupLaunch.Checked = uiHidden.SetupLaunch;
@@ -136,6 +137,7 @@ public partial class PageSetupUI
             // 子页面 工具
 
             CheckHiddenToolsTest.Checked = uiHidden.ToolsTest;
+            CheckHiddenToolsSkin.Checked = uiHidden.ToolsSkin;
 
             // 子页面 实例设置
             CheckHiddenVersionEdit.Checked = uiHidden.InstanceEdit;
@@ -754,6 +756,9 @@ public partial class PageSetupUI
                     !HiddenForceShow && conf.PageGameOptions ? Visibility.Collapsed : Visibility.Visible;
             }
 
+            // TCS 定制：左下角的在线玩家数也可以隐藏
+            ModMain.frmMain.TcsSetOnlineBubbleVisible(!HiddenForceShow && !conf.OnlinePlayers);
+
             // 功能隐藏设置卡片
             if (ModMain.frmSetupUI is not null)
             {
@@ -836,18 +841,20 @@ public partial class PageSetupUI
             // 工具子页面 (FrmToolsLeft)
             if (ModMain.frmToolsLeft is not null)
             {
-                // TCS 定制：联机子页面已移除，工具页只剩「百宝箱」
+                // TCS 定制：联机子页面已移除，工具页有「百宝箱」与「皮肤库」两项
                 ModMain.frmToolsLeft.ItemTest.Visibility =
                     !HiddenForceShow && conf.ToolsTest ? Visibility.Collapsed : Visibility.Visible;
+                ModMain.frmToolsLeft.ItemSkin.Visibility =
+                    !HiddenForceShow && conf.ToolsSkin ? Visibility.Collapsed : Visibility.Visible;
 
                 // 处理分类标题
-                var isToolsVisible = (!HiddenForceShow && !conf.ToolsTest) || HiddenForceShow;
+                var isToolsVisible = HiddenForceShow || !conf.ToolsTest || !conf.ToolsSkin;
                 ModMain.frmToolsLeft.TextToolsCategory.Visibility = isToolsVisible ? Visibility.Visible : Visibility.Collapsed;
                 if (isToolsVisible) ModMain.frmToolsLeft.TextToolsCategory.Opacity = 0.6;
 
-                // 统计工具页可用项数量（联机项已移除，只剩百宝箱）
+                // 两个工具都被隐藏时整个列表也收起
                 ModMain.frmToolsLeft.PanItem.Visibility =
-                    conf.ToolsTest && !HiddenForceShow ? Visibility.Collapsed : Visibility.Visible;
+                    conf.ToolsTest && conf.ToolsSkin && !HiddenForceShow ? Visibility.Collapsed : Visibility.Visible;
             }
 
             // 其他入口刷新
