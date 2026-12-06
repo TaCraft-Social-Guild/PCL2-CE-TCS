@@ -3304,6 +3304,40 @@
     <sys:String x:Key="Tools.Left.Utilities">Utilities</sys:String>
     <sys:String x:Key="Tools.Left.Utilities.Title">Toolbox</sys:String>
 
+    <!-- Tools.Skin -->
+
+    <sys:String x:Key="Tools.Left.SkinLibrary">Skin library</sys:String>
+    <sys:String x:Key="Tools.Skin.Accounts">Accounts</sys:String>
+    <sys:String x:Key="Tools.Skin.AddAccount">Add account</sys:String>
+    <sys:String x:Key="Tools.Skin.Capes.Current">In use</sys:String>
+    <sys:String x:Key="Tools.Skin.Capes.Empty">This account has no capes.</sys:String>
+    <sys:String x:Key="Tools.Skin.Capes.Hint">Click a cape to switch; the change is applied to your account immediately.</sys:String>
+    <sys:String x:Key="Tools.Skin.Capes.LoadFailed">Failed to fetch the cape list, please try again later.</sys:String>
+    <sys:String x:Key="Tools.Skin.Capes.Loading">Fetching capes…</sys:String>
+    <sys:String x:Key="Tools.Skin.Capes.None">No cape</sys:String>
+    <sys:String x:Key="Tools.Skin.Capes.Title">Capes</sys:String>
+    <sys:String x:Key="Tools.Skin.Capes.Unsupported">Only Microsoft accounts can switch capes here; for third-party / offline accounts please use the skin site.</sys:String>
+    <sys:String x:Key="Tools.Skin.Change">Change skin</sys:String>
+    <sys:String x:Key="Tools.Skin.Current">Current skin</sys:String>
+    <sys:String x:Key="Tools.Skin.Error.OperationFailed">The operation failed, check the logs for details.</sys:String>
+    <sys:String x:Key="Tools.Skin.Hint.Auth">Skins of third-party accounts are managed by the skin site and cannot be changed here yet.</sys:String>
+    <sys:String x:Key="Tools.Skin.Hint.Ms">Microsoft accounts can change skin and switch capes right here.</sys:String>
+    <sys:String x:Key="Tools.Skin.Hint.Offline">Offline accounts use the default skin, which cannot be changed.</sys:String>
+    <sys:String x:Key="Tools.Skin.Import">Import skin</sys:String>
+    <sys:String x:Key="Tools.Skin.Import.Failed">Failed to import the skin.</sys:String>
+    <sys:String x:Key="Tools.Skin.Import.Success">Skin imported: {0}</sys:String>
+    <sys:String x:Key="Tools.Skin.Library.Apply">Apply</sys:String>
+    <sys:String x:Key="Tools.Skin.Library.Delete">Delete</sys:String>
+    <sys:String x:Key="Tools.Skin.Library.Delete.Confirm">Remove "{0}" from the skin library?</sys:String>
+    <sys:String x:Key="Tools.Skin.Library.Delete.Title">Delete skin</sys:String>
+    <sys:String x:Key="Tools.Skin.Library.Empty">The skin library is empty. Use "Import skin" to add some.</sys:String>
+    <sys:String x:Key="Tools.Skin.Library.Title">Skin library</sys:String>
+    <sys:String x:Key="Tools.Skin.NeedMs">Please select a Microsoft account first.</sys:String>
+    <sys:String x:Key="Tools.Skin.NoProfile">No account selected.</sys:String>
+    <sys:String x:Key="Tools.Skin.OpenFolder">Open skin library folder</sys:String>
+    <sys:String x:Key="Tools.Skin.Refresh">Refresh</sys:String>
+    <sys:String x:Key="Tools.Skin.Unsupported">Third-party / offline accounts cannot change skins here yet.</sys:String>
+
     <!-- Tools.GameLink -->
 
     <sys:String x:Key="Tools.GameLink.Announcement.Format">[{0}] {1}</sys:String>
