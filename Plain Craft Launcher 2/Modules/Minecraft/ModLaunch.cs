@@ -2120,6 +2120,8 @@ public static class ModLaunch
 
     private static void McLaunchPrerun()
     {
+        // TCS 定制：把离线账号的皮肤同步到本次启动的实例
+        ModSkinLibrary.SyncOfflineSkinForLaunch();
         // 要求 Java 使用高性能显卡
         var javaExePath = mcLaunchJavaSelected.Installation.JavawExePath ??
                           mcLaunchJavaSelected.Installation.JavaExePath;

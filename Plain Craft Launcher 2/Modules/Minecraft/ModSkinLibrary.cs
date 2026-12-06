@@ -502,7 +502,7 @@ public static class ModSkinLibrary
                                             "enableCape": true,
                                             "enableElytra": true,
                                             "loadlist": [
-                                              { "name": "LocalSkin", "type": "local", "root": "LocalSkin" },
+                                              { "name": "LocalSkin", "type": "Legacy", "checkPNG": false, "skin": "LocalSkin/skins/{USERNAME}.png", "model": "auto", "cape": "LocalSkin/capes/{USERNAME}.png", "elytra": "LocalSkin/elytras/{USERNAME}.png" },
                                               { "name": "MojangAPI", "type": "MojangAPI", "root": "", "apiRoot": "https://api.mojang.com/", "sessionRoot": "https://sessionserver.mojang.com/" }
                                             ]
                                           }
@@ -531,7 +531,16 @@ public static class ModSkinLibrary
                 break;
             }
 
-            local ??= new JsonObject { ["name"] = "LocalSkin", ["type"] = "local", ["root"] = "LocalSkin" };
+            local ??= new JsonObject
+            {
+                ["name"] = "LocalSkin",
+                ["type"] = "Legacy",
+                ["checkPNG"] = false,
+                ["skin"] = "LocalSkin/skins/{USERNAME}.png",
+                ["model"] = "auto",
+                ["cape"] = "LocalSkin/capes/{USERNAME}.png",
+                ["elytra"] = "LocalSkin/elytras/{USERNAME}.png"
+            };
             list.Insert(0, local);
             File.WriteAllText(configPath,
                 json.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true }),
@@ -541,6 +550,52 @@ public static class ModSkinLibrary
         {
             ModBase.Log(ex, "[SkinLibrary] 调整 CustomSkinLoader 配置失败", ModBase.LogLevel.Debug);
         }
+    }
+
+    /// <summary>
+    ///     启动游戏前把离线账号的皮肤同步到本次启动的实例（要求该实例装了 CustomSkinLoader）。
+    ///     这样即使用户是先装 Mod 后换皮肤，也不会漏写。
+    /// </summary>
+    public static void SyncOfflineSkinForLaunch()
+    {
+        try
+        {
+            var profile = ProfileService.Current;
+            if (profile is null || profile.ProfileType != ProfileType.Offline) return;
+            var skinFile = GetOfflineSkin(profile);
+            if (skinFile is null) return;
+            var instance = ModInstanceList.McMcInstanceSelected;
+            if (instance is null) return;
+            var gameDir = instance.PathIndie;
+            if (!_HasCustomSkinLoaderMod(gameDir)) return;
+            _WriteSkinToCslRoot(Path.Combine(gameDir, "CustomSkinLoader"), profile, skinFile);
+        }
+        catch (Exception ex)
+        {
+            ModBase.Log(ex, "[SkinLibrary] 启动前同步离线皮肤失败", ModBase.LogLevel.Debug);
+        }
+    }
+
+    /// <summary>实例的 mods 里有没有 CustomSkinLoader。</summary>
+    private static bool _HasCustomSkinLoaderMod(string gameDir)
+    {
+        foreach (var folder in new[] { "mods", ".mods" })
+        {
+            try
+            {
+                var path = Path.Combine(gameDir, folder);
+                if (!Directory.Exists(path)) continue;
+                if (Directory.EnumerateFiles(path, "*.jar")
+                    .Any(f => Path.GetFileName(f).Contains("CustomSkinLoader", StringComparison.OrdinalIgnoreCase)))
+                    return true;
+            }
+            catch
+            {
+                // 忽略
+            }
+        }
+
+        return false;
     }
 
     private static JsonObject _ReadOfflineSkinMap()
