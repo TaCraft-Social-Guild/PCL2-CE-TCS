@@ -3304,40 +3304,6 @@
     <sys:String x:Key="Tools.Left.Utilities">奇妙小工具</sys:String>
     <sys:String x:Key="Tools.Left.Utilities.Title">百寶箱</sys:String>
 
-    <!-- Tools.Skin -->
-
-    <sys:String x:Key="Tools.Left.SkinLibrary">皮膚庫</sys:String>
-    <sys:String x:Key="Tools.Skin.Accounts">帳戶</sys:String>
-    <sys:String x:Key="Tools.Skin.AddAccount">新增帳戶</sys:String>
-    <sys:String x:Key="Tools.Skin.Capes.Current">目前使用</sys:String>
-    <sys:String x:Key="Tools.Skin.Capes.Empty">這個帳號沒有可用的披風</sys:String>
-    <sys:String x:Key="Tools.Skin.Capes.Hint">點一下披風即可切換，變更會立即同步到帳號。</sys:String>
-    <sys:String x:Key="Tools.Skin.Capes.LoadFailed">取得披風清單失敗，請稍後再試</sys:String>
-    <sys:String x:Key="Tools.Skin.Capes.Loading">正在取得披風清單…</sys:String>
-    <sys:String x:Key="Tools.Skin.Capes.None">不顯示披風</sys:String>
-    <sys:String x:Key="Tools.Skin.Capes.Title">披風</sys:String>
-    <sys:String x:Key="Tools.Skin.Capes.Unsupported">只有正版帳號支援在啟動器裡切換披風，第三方 / 離線帳號請到皮膚站更換。</sys:String>
-    <sys:String x:Key="Tools.Skin.Change">更換皮膚</sys:String>
-    <sys:String x:Key="Tools.Skin.Current">目前皮膚</sys:String>
-    <sys:String x:Key="Tools.Skin.Error.OperationFailed">操作失敗，請查看日誌取得詳細資訊</sys:String>
-    <sys:String x:Key="Tools.Skin.Hint.Auth">第三方驗證帳號的皮膚由皮膚站管理，暫不支援在啟動器裡更換。</sys:String>
-    <sys:String x:Key="Tools.Skin.Hint.Ms">正版帳號可以直接在啟動器裡更換皮膚，也可以切換已有披風。</sys:String>
-    <sys:String x:Key="Tools.Skin.Hint.Offline">離線帳號使用預設皮膚，暫不支援更換。</sys:String>
-    <sys:String x:Key="Tools.Skin.Import">匯入皮膚</sys:String>
-    <sys:String x:Key="Tools.Skin.Import.Failed">匯入皮膚失敗</sys:String>
-    <sys:String x:Key="Tools.Skin.Import.Success">已匯入皮膚：{0}</sys:String>
-    <sys:String x:Key="Tools.Skin.Library.Apply">套用</sys:String>
-    <sys:String x:Key="Tools.Skin.Library.Delete">刪除</sys:String>
-    <sys:String x:Key="Tools.Skin.Library.Delete.Confirm">確定要從皮膚庫裡刪除「{0}」嗎？</sys:String>
-    <sys:String x:Key="Tools.Skin.Library.Delete.Title">刪除皮膚</sys:String>
-    <sys:String x:Key="Tools.Skin.Library.Empty">皮膚庫還是空的，點「匯入皮膚」把喜歡的皮膚收進來。</sys:String>
-    <sys:String x:Key="Tools.Skin.Library.Title">皮膚庫</sys:String>
-    <sys:String x:Key="Tools.Skin.NeedMs">請先選擇一個正版帳號</sys:String>
-    <sys:String x:Key="Tools.Skin.NoProfile">尚未選擇帳戶</sys:String>
-    <sys:String x:Key="Tools.Skin.OpenFolder">開啟皮膚庫資料夾</sys:String>
-    <sys:String x:Key="Tools.Skin.Refresh">重新整理</sys:String>
-    <sys:String x:Key="Tools.Skin.Unsupported">第三方 / 離線帳號暫不支援在啟動器裡更換皮膚</sys:String>
-
     <!-- Tools.GameLink -->
 
     <sys:String x:Key="Tools.GameLink.Announcement.Format">[{0}] {1}</sys:String>

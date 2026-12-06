@@ -20,14 +20,6 @@
                           Title="{DynamicResource Tools.Left.Utilities.Title}" Check="PageCheck"
                           LogoScale="0.9"
                           SvgIcon="lucide/tool-case" />
-        <local:MyListItem x:Name="ItemSkin"
-                          IsScaleAnimationEnabled="False"
-                          Type="RadioBox" Tag="2"
-                          MinPaddingRight="35" Height="36" Margin="0,4,0,0"
-                          VerticalAlignment="Top"
-                          Title="{DynamicResource Tools.Left.SkinLibrary}" Check="PageCheck"
-                          LogoScale="0.9"
-                          SvgIcon="lucide/palette" />
 
     </StackPanel>
 </local:MyPageLeft>
