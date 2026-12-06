@@ -334,8 +334,26 @@ public static class ModSkinLibrary
     {
         try
         {
-            var file = _ReadOfflineSkinMap()[profile.ProfileId]?.ToString();
+            var node = _ReadOfflineSkinMap()[profile.ProfileId];
+            // 新格式存成对象，旧格式直接是字符串
+            var file = node is JsonObject obj ? obj["file"]?.ToString() : node?.ToString();
             return !string.IsNullOrWhiteSpace(file) && File.Exists(file) ? file : null;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
+    ///     取离线账号皮肤使用的模型（<c>true</c> 细胳膊 / <c>false</c> 粗胳膊），没记录时返回 <c>null</c>。
+    /// </summary>
+    public static bool? GetOfflineSlim(McProfile profile)
+    {
+        try
+        {
+            if (_ReadOfflineSkinMap()[profile.ProfileId] is not JsonObject obj) return null;
+            return obj["slim"] is null ? null : obj["slim"]!.GetValue<bool>();
         }
         catch
         {
@@ -352,7 +370,11 @@ public static class ModSkinLibrary
         try
         {
             var map = _ReadOfflineSkinMap();
-            map[profile.ProfileId] = item.FilePath;
+            map[profile.ProfileId] = new JsonObject
+            {
+                ["file"] = item.FilePath,
+                ["slim"] = item.IsSlim
+            };
             Directory.CreateDirectory(Paths.SharedData);
             File.WriteAllText(OfflineSkinMapPath,
                 map.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
@@ -375,7 +397,7 @@ public static class ModSkinLibrary
             // 删不掉就算了
         }
 
-        var (currentWritten, total) = _WriteCustomSkinLoader(profile, item.FilePath);
+        var (currentWritten, total) = _WriteCustomSkinLoader(profile, item.FilePath, item.IsSlim);
         if (currentWritten)
             HintService.Hint(Lang.Text("Tools.Skin.Apply.Offline", profile.UserName), HintType.Success);
         else if (total > 0)
@@ -389,7 +411,7 @@ public static class ModSkinLibrary
     ///     把皮肤写进所有已经装了 CustomSkinLoader 的实例。
     ///     返回「当前实例是否写成功」以及「一共写了几个实例」。
     /// </summary>
-    private static (bool Current, int Total) _WriteCustomSkinLoader(McProfile profile, string skinFile)
+    private static (bool Current, int Total) _WriteCustomSkinLoader(McProfile profile, string skinFile, bool? slim)
     {
         if (string.IsNullOrWhiteSpace(profile.UserName)) return (false, 0);
 
@@ -399,7 +421,7 @@ public static class ModSkinLibrary
         var total = 0;
         foreach (var root in _FindCustomSkinLoaderRoots())
         {
-            if (!_WriteSkinToCslRoot(root, profile, skinFile)) continue;
+            if (!_WriteSkinToCslRoot(root, profile, skinFile, slim)) continue;
             total++;
             if (currentRoot is not null &&
                 string.Equals(root.TrimEnd('\\'), currentRoot.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase))
@@ -471,7 +493,7 @@ public static class ModSkinLibrary
         return folders.Distinct(StringComparer.OrdinalIgnoreCase);
     }
 
-    private static bool _WriteSkinToCslRoot(string root, McProfile profile, string skinFile)
+    private static bool _WriteSkinToCslRoot(string root, McProfile profile, string skinFile, bool? slim)
     {
         try
         {
@@ -482,10 +504,9 @@ public static class ModSkinLibrary
             File.Copy(skinFile, Path.Combine(skins, profile.UserName + ".png"), true);
 
             var config = Path.Combine(root, "CustomSkinLoader.json");
-            if (File.Exists(config))
-                _EnsureLocalSkinFirst(config);
-            else
-                File.WriteAllText(config, DefaultCslConfig, new UTF8Encoding(false));
+            if (!File.Exists(config)) File.WriteAllText(config, DefaultCslConfig, new UTF8Encoding(false));
+            // 无论新建还是已有配置，都按当前皮肤写死模型，避免细胳膊被判成粗胳膊
+            _EnsureLocalSkinFirst(config, slim);
             return true;
         }
         catch (Exception ex)
@@ -509,18 +530,15 @@ public static class ModSkinLibrary
                                           """;
 
     /// <summary>
-    ///     确保已有的 CustomSkinLoader 配置里，本地皮肤排在最前面（其它顺序保持不变）。
+    ///     确保 CustomSkinLoader 配置里本地皮肤排在最前面，并按皮肤记录写死模型
+    ///     （CustomSkinLoader 的 auto 判断对细胳膊皮肤不一定准）。
     /// </summary>
-    private static void _EnsureLocalSkinFirst(string configPath)
+    private static void _EnsureLocalSkinFirst(string configPath, bool? slim)
     {
         try
         {
             var json = JsonNode.Parse(File.ReadAllText(configPath)) as JsonObject;
             if (json?["loadlist"] is not JsonArray list) return;
-            // 已经在最前面就不用动这个文件
-            if (string.Equals(list.FirstOrDefault()?["name"]?.ToString(), "LocalSkin",
-                    StringComparison.OrdinalIgnoreCase))
-                return;
 
             JsonNode? local = null;
             foreach (var node in list.ToList())
@@ -531,17 +549,25 @@ public static class ModSkinLibrary
                 break;
             }
 
-            local ??= new JsonObject
+            if (local is not JsonObject localObject)
+                localObject = new JsonObject
+                {
+                    ["name"] = "LocalSkin",
+                    ["type"] = "Legacy",
+                    ["checkPNG"] = false,
+                    ["skin"] = "LocalSkin/skins/{USERNAME}.png",
+                    ["model"] = "auto",
+                    ["cape"] = "LocalSkin/capes/{USERNAME}.png",
+                    ["elytra"] = "LocalSkin/elytras/{USERNAME}.png"
+                };
+
+            if (slim is not null)
             {
-                ["name"] = "LocalSkin",
-                ["type"] = "Legacy",
-                ["checkPNG"] = false,
-                ["skin"] = "LocalSkin/skins/{USERNAME}.png",
-                ["model"] = "auto",
-                ["cape"] = "LocalSkin/capes/{USERNAME}.png",
-                ["elytra"] = "LocalSkin/elytras/{USERNAME}.png"
-            };
-            list.Insert(0, local);
+                localObject["checkPNG"] = false;
+                localObject["model"] = slim.Value ? "slim" : "default";
+            }
+
+            list.Insert(0, localObject);
             File.WriteAllText(configPath,
                 json.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true }),
                 new UTF8Encoding(false));
@@ -568,7 +594,8 @@ public static class ModSkinLibrary
             if (instance is null) return;
             var gameDir = instance.PathIndie;
             if (!_HasCustomSkinLoaderMod(gameDir)) return;
-            _WriteSkinToCslRoot(Path.Combine(gameDir, "CustomSkinLoader"), profile, skinFile);
+            _WriteSkinToCslRoot(Path.Combine(gameDir, "CustomSkinLoader"), profile, skinFile,
+                GetOfflineSlim(profile));
         }
         catch (Exception ex)
         {

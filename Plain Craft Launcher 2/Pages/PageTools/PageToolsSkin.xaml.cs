@@ -325,7 +325,7 @@ public partial class PageToolsSkin
                 {
                     // 离线账号：皮肤库里选过的本地皮肤优先
                     var offlineSkin = ModSkinLibrary.GetOfflineSkin(profile);
-                    if (offlineSkin is not null) return (_LoadImage(offlineSkin), null);
+                    if (offlineSkin is not null) return (_LoadImage(offlineSkin), ModSkinLibrary.GetOfflineSlim(profile));
 
                     var uuid = string.IsNullOrWhiteSpace(profile.Uuid)
                         ? ProfileUi.GetOfflineUuid(profile.UserName)
