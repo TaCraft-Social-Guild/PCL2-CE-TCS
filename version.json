@@ -1,7 +1,7 @@
 {
   "version": "1.1.6",
   "download": "https://github.com/TaCraft-Social-Guild/PCL2-CE-TCS/releases/download/1.1.6/Plain.Craft.Launcher.TCS.1.1.6.exe",
-  "sha256": "EFF037DB80E2E6D600ABB2E9851DF6174AE7424E01AC9B36151E8431261BA0B5",
+  "sha256": "B5BBBAF771F8D784D98242DA121856A8266F126AA94521F21AACDA482E234337",
   "force": false,
   "changelog": "<h2>PCL TCS 1.1.6</h2><ul><li>设置 → 软件信息 显示当前启动器版本号</li><li>新增在线更新：启动时自动检查，发现新版本可直接下载并自动替换重启</li><li>新增皮肤库：3D 预览、本地皮肤收藏、正版披风切换</li><li>离线账号支持从皮肤库换肤（需 CustomSkinLoader）</li><li>数据目录由 PCLCE 改名为 PCL TCS，启动时自动迁移</li></ul>",
   "mirrors": [

@@ -26,10 +26,11 @@ public static class ModTcsUpdate
     [
         // GitHub API：内容最新、无 CDN 缓存
         "https://api.github.com/repos/TaCraft-Social-Guild/PCL2-CE-TCS/contents/version.json",
-        // jsDelivr 镜像：国内一般能直连（可能有缓存延迟）
-        "https://fastly.jsdelivr.net/gh/TaCraft-Social-Guild/PCL2-CE-TCS@main/version.json",
-        "https://gcore.jsdelivr.net/gh/TaCraft-Social-Guild/PCL2-CE-TCS@main/version.json",
-        // 原始地址
+        // gh-proxy 类镜像：国内可直连，且不缓存 raw 内容
+        "https://gh-proxy.org/https://raw.githubusercontent.com/TaCraft-Social-Guild/PCL2-CE-TCS/main/version.json",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/TaCraft-Social-Guild/PCL2-CE-TCS/main/version.json",
+        "https://ghproxy.net/https://raw.githubusercontent.com/TaCraft-Social-Guild/PCL2-CE-TCS/main/version.json",
+        // 原始地址（国内经常连不上，最后兜底）
         "https://raw.githubusercontent.com/TaCraft-Social-Guild/PCL2-CE-TCS/main/version.json"
     ];
 
