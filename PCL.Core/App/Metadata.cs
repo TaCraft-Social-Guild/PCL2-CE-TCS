@@ -10,11 +10,13 @@ namespace PCL.Core.App;
 /// <param name="Suffix">后缀, 如 <c>beta.1</c></param>
 /// <param name="Code">内部版本代号, 如 <c>712</c></param>
 /// <param name="UpstreamVersion">上游版本, 如 <c>2.12.0</c></param>
+/// <param name="TcsVersion">TCS 定制版本号, 如 <c>1.1.6</c></param>
 public sealed record LauncherVersionModel(
     [property: JsonPropertyName("base")] string BaseVersion,
     [property: JsonPropertyName("suffix")] string Suffix,
     [property: JsonPropertyName("code")] int Code,
-    [property: JsonPropertyName("upstream")] string UpstreamVersion
+    [property: JsonPropertyName("upstream")] string UpstreamVersion,
+    [property: JsonPropertyName("tcs")] string TcsVersion = ""
 ) {
     private static readonly (string Name, int Code) _CompilationBranchInfo =
 #if DEBUG

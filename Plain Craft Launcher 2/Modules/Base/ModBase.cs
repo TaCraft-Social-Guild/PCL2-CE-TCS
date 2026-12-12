@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Concurrent;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -40,6 +40,10 @@ public static class ModBase
 
     // 下列版本信息由更新器自动修改
     public static readonly string versionBaseName = Basics.VersionName;
+    // TCS 定制版本号（1.1.6 这种），未配置时回落到 base 版本
+    public static readonly string tcsVersion = string.IsNullOrWhiteSpace(Basics.TcsVersion)
+        ? Basics.Metadata.Version.BaseVersion
+        : Basics.TcsVersion;
     public static readonly string versionStandardCode = Basics.Metadata.Version.StandardVersion;
     public static readonly string upstreamVersion = Basics.Metadata.Version.UpstreamVersion;
     public static readonly string commitHash = Basics.Metadata.Version.Commit;

@@ -1,4 +1,4 @@
-﻿<local:MyPageRight
+<local:MyPageRight
     x:Class="PCL.PageSetupAbout"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -101,6 +101,64 @@
                         local:CustomEventService.EventData="https://github.com/TaCraft-Sociality/PCL2-CE-TCS"
                         local:CustomEventService.EventType="OpenUrl"
                         Text="{DynamicResource Setup.About.SourceCode}" />
+                </Grid>
+            </local:MyCard>
+            <!-- TCS 定制：版本号与在线更新 -->
+            <local:MyCard Margin="0,0,0,15" Title="{DynamicResource Setup.About.Version.Title}">
+                <Grid Margin="21,42,21,18">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" SharedSizeGroup="TcsVersionName" />
+                        <ColumnDefinition Width="20" />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock
+                        Grid.Row="0"
+                        VerticalAlignment="Center"
+                        Text="{DynamicResource Setup.About.Version.Current}" />
+                    <TextBlock
+                        x:Name="TextTcsCurrentVersion"
+                        Grid.Row="0"
+                        Grid.Column="2"
+                        FontWeight="Bold"
+                        VerticalAlignment="Center"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        Grid.Row="1"
+                        VerticalAlignment="Center"
+                        Text="{DynamicResource Setup.About.Version.Latest}" />
+                    <TextBlock
+                        x:Name="TextTcsLatestVersion"
+                        Grid.Row="1"
+                        Grid.Column="2"
+                        VerticalAlignment="Center"
+                        Text="{DynamicResource Setup.About.Version.NotChecked}"
+                        TextWrapping="Wrap" />
+                    <StackPanel
+                        Grid.Row="2"
+                        Grid.ColumnSpan="3"
+                        Margin="0,10,0,0"
+                        Orientation="Horizontal">
+                        <local:MyButton
+                            x:Name="BtnTcsCheckUpdate"
+                            Height="30"
+                            Padding="13,0"
+                            Click="BtnTcsCheckUpdate_Click"
+                            ColorType="Highlight"
+                            Text="{DynamicResource Setup.About.Version.Check}" />
+                        <local:MyButton
+                            x:Name="BtnTcsDownload"
+                            Height="30"
+                            Margin="10,0,0,0"
+                            Padding="13,0"
+                            Click="BtnTcsDownload_Click"
+                            Text="{DynamicResource Setup.About.Version.Download}"
+                            Visibility="Collapsed" />
+                    </StackPanel>
                 </Grid>
             </local:MyCard>
             <!-- TCS 定制：PCL TCS 介绍 -->

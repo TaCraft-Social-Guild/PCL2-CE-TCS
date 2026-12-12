@@ -199,6 +199,8 @@ public partial class FormMain
         // 加载 UI
         InitializeComponent();
             TcsInjectNavOnlineBubble();
+        // TCS 定制：窗口标题带上版本号
+        Title = $"Plain Craft Launcher TCS {ModBase.tcsVersion}";
         Opacity = 0d;
         try
         {
@@ -320,6 +322,8 @@ public partial class FormMain
         // Timer 启动
         ModAnimation.AniStart();
         ModMain.TimerMainStart();
+        // TCS 定制：启动后后台检查一次更新
+        ModTcsUpdate.CheckOnStartup();
         // 特殊版本提示
         ModBase.RunInNewThread(() =>
         {

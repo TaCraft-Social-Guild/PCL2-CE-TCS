@@ -1,3 +1,4 @@
+using System;
 using System.Windows;
 using System.Windows.Input;
 using PCL.Core.App.Localization;
@@ -30,6 +31,46 @@ public partial class PageSetupAbout
         ItemAboutPcl.Info = ItemAboutPcl.Info.Replace("%VERSION%", ModBase.versionBaseName)
             .Replace("%VERSIONCODE%", ModBase.versionCode.ToString()).Replace("%BRANCH%", ModBase.versionBranchName)
             .Replace("%COMMIT_HASH%", ModBase.commitHashShort);
+
+        // TCS 定制：当前版本号
+        TextTcsCurrentVersion.Text = $"{ModTcsUpdate.CurrentDisplay}（PCL CE {ModBase.versionBaseName}）";
+        TextTcsLatestVersion.Text = Lang.Text("Setup.About.Version.NotChecked");
+    }
+
+    // TCS 定制：手动检查更新
+    private async void BtnTcsCheckUpdate_Click(object sender, MouseButtonEventArgs e)
+    {
+        BtnTcsCheckUpdate.IsEnabled = false;
+        TextTcsLatestVersion.Text = Lang.Text("Setup.About.Version.Checking");
+        try
+        {
+            var status = await ModTcsUpdate.CheckManualAsync();
+            var latest = ModTcsUpdate.LastChecked;
+            var isNewer = latest is not null &&
+                          ModTcsUpdate.CompareVersion(latest.Version, ModTcsUpdate.CurrentVersion) > 0;
+            TextTcsLatestVersion.Text = latest is null
+                ? Lang.Text("Setup.About.Version.CheckFailed")
+                : isNewer
+                    ? Lang.Text("Setup.About.Version.Found", latest.Version)
+                    : Lang.Text("Setup.About.Version.UpToDate", latest.Version);
+            BtnTcsDownload.Visibility = isNewer ? Visibility.Visible : Visibility.Collapsed;
+            HintService.Hint(status, isNewer ? HintType.Info : HintType.Success);
+        }
+        catch (Exception ex)
+        {
+            ModBase.Log(ex, "[Update] 手动检查更新失败", ModBase.LogLevel.Hint);
+            TextTcsLatestVersion.Text = Lang.Text("Setup.About.Version.CheckFailed");
+        }
+        finally
+        {
+            BtnTcsCheckUpdate.IsEnabled = true;
+        }
+    }
+
+    // TCS 定制：打开新版本下载页
+    private void BtnTcsDownload_Click(object sender, MouseButtonEventArgs e)
+    {
+        ModTcsUpdate.OpenLatestDownload();
     }
 
     private void ImgPCLCommunity_Click(object sender, MouseButtonEventArgs e)

@@ -40,6 +40,11 @@ public static class Basics
     public static string VersionBranch => Metadata.Version.BranchName;
 
     /// <summary>
+    /// TCS 定制版本号（如 <c>1.1.6</c>），未配置时为空字符串。
+    /// </summary>
+    public static string TcsVersion => Metadata.Version.TcsVersion;
+
+    /// <summary>
     /// 当前日期是否为愚人节。
     /// </summary>
     public static bool IsAprilFool => DateTime.Now is { Month: 4, Day: 1 };
