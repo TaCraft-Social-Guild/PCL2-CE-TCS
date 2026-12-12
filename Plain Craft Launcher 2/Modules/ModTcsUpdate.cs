@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Net.Http;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -17,17 +18,28 @@ namespace PCL;
 /// </summary>
 public static class ModTcsUpdate
 {
-    /// <summary>默认的更新信息地址（仓库根目录的 version.json）。</summary>
-    private const string DefaultUpdateUrl =
-        "https://raw.githubusercontent.com/TaCraft-Social-Guild/PCL2-CE-TCS/main/version.json";
+    /// <summary>
+    ///     默认的更新信息地址（仓库根目录的 version.json）。
+    ///     国内直连 raw.githubusercontent 经常被断，所以按顺序尝试多个源。
+    /// </summary>
+    private static readonly string[] DefaultUpdateUrls =
+    [
+        // GitHub API：内容最新、无 CDN 缓存
+        "https://api.github.com/repos/TaCraft-Social-Guild/PCL2-CE-TCS/contents/version.json",
+        // jsDelivr 镜像：国内一般能直连（可能有缓存延迟）
+        "https://fastly.jsdelivr.net/gh/TaCraft-Social-Guild/PCL2-CE-TCS@main/version.json",
+        "https://gcore.jsdelivr.net/gh/TaCraft-Social-Guild/PCL2-CE-TCS@main/version.json",
+        // 原始地址
+        "https://raw.githubusercontent.com/TaCraft-Social-Guild/PCL2-CE-TCS/main/version.json"
+    ];
 
     /// <summary>自动检查的最小间隔。</summary>
     private static readonly TimeSpan AutoCheckInterval = TimeSpan.FromHours(6);
 
-    private static string UpdateUrl =>
+    private static string[] UpdateUrls =>
         Environment.GetEnvironmentVariable("PCL_TCS_UPDATE_URL") is { Length: > 0 } custom
-            ? custom
-            : DefaultUpdateUrl;
+            ? [custom]
+            : DefaultUpdateUrls;
 
     private static string StatePath => Path.Combine(Paths.SharedData, "tcs-update.json");
 
@@ -45,10 +57,27 @@ public static class ModTcsUpdate
         public bool Force { get; init; }
         public string? Sha256 { get; init; }
 
+        /// <summary>下载加速镜像（国内优先使用）。</summary>
+        public string[]? Mirrors { get; init; }
+
         /// <summary>下载地址是否直接指向可执行文件（否则当作下载页面打开）。</summary>
-        public bool IsDirectFile => !string.IsNullOrWhiteSpace(DownloadUrl) &&
-                                    (DownloadUrl.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) ||
-                                     DownloadUrl.Contains("/releases/download/", StringComparison.OrdinalIgnoreCase));
+        public bool IsDirectFile => _IsDirectFile(DownloadUrl) || (Mirrors?.Any(_IsDirectFile) ?? false);
+
+        private static bool _IsDirectFile(string? url) =>
+            !string.IsNullOrWhiteSpace(url) &&
+            (url.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) ||
+             url.Contains("/releases/download/", StringComparison.OrdinalIgnoreCase));
+
+        /// <summary>实际下载时依次尝试的地址：镜像在前，GitHub 原始地址兜底。</summary>
+        public IEnumerable<string> DownloadCandidates()
+        {
+            if (Mirrors is { Length: > 0 })
+                foreach (var mirror in Mirrors)
+                    if (!string.IsNullOrWhiteSpace(mirror) && _IsDirectFile(mirror))
+                        yield return mirror;
+            if (!string.IsNullOrWhiteSpace(DownloadUrl))
+                yield return DownloadUrl;
+        }
     }
 
     /// <summary>最近一次检查到的版本信息（界面上的「前往下载」用）。</summary>
@@ -78,39 +107,86 @@ public static class ModTcsUpdate
     /// <summary>拉取 version.json，失败时通过 <paramref name="error" /> 返回原因。</summary>
     public static UpdateInfo? Fetch(out string? error)
     {
-        error = null;
-        try
+        var errors = new List<string>();
+        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
+        http.DefaultRequestHeaders.Add("User-Agent", "PCL-TCS/" + CurrentVersion);
+        foreach (var url in UpdateUrls)
         {
-            using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
-            http.DefaultRequestHeaders.Add("User-Agent", "PCL-TCS/" + CurrentVersion);
-            var text = http.GetStringAsync(UpdateUrl).GetAwaiter().GetResult();
-            if (JsonNode.Parse(text) is not JsonObject root)
+            try
             {
-                error = "version.json 不是 JSON 对象";
-                return null;
-            }
+                var text = http.GetStringAsync(url).GetAwaiter().GetResult();
+                var info = _ParseUpdateInfo(text, out var reason);
+                if (info is not null)
+                {
+                    error = null;
+                    return info;
+                }
 
-            var version = root["version"]?.ToString()?.Trim();
-            if (string.IsNullOrWhiteSpace(version))
-            {
-                error = "version.json 缺少 version 字段";
-                return null;
+                errors.Add($"{url} -> {reason}");
+                ModBase.Log($"[Update] 更新源解析失败：{url}（{reason}）");
             }
-
-            return new UpdateInfo
+            catch (Exception ex)
             {
-                Version = version,
-                DownloadUrl = (root["download"] ?? root["jar"] ?? root["url"])?.ToString(),
-                Changelog = (root["changelog"] ?? root["note"])?.ToString(),
-                Force = root["force"]?.GetValue<bool>() ?? false,
-                Sha256 = (root["sha256"] ?? root["hash"])?.ToString()
-            };
+                errors.Add($"{url} -> {ex.Message}");
+                ModBase.Log($"[Update] 更新源连接失败：{url}（{ex.Message}）");
+            }
         }
-        catch (Exception ex)
+
+        error = errors.Count > 0 ? string.Join("；", errors) : "没有可用的更新源";
+        return null;
+    }
+
+    /// <summary>解析 version.json 文本；兼容 GitHub API 的 base64 包装。</summary>
+    private static UpdateInfo? _ParseUpdateInfo(string text, out string? error)
+    {
+        error = null;
+        if (JsonNode.Parse(text) is not JsonObject root)
         {
-            error = ex.Message;
+            error = "不是 JSON 对象";
             return null;
         }
+
+        // api.github.com/contents 返回的是带 base64 的包装
+        if (root["content"] is not null &&
+            string.Equals(root["encoding"]?.ToString(), "base64", StringComparison.OrdinalIgnoreCase))
+        {
+            try
+            {
+                var decoded = Convert.FromBase64String(root["content"]!.ToString().Replace("\n", ""));
+                root = JsonNode.Parse(System.Text.Encoding.UTF8.GetString(decoded)) as JsonObject;
+            }
+            catch
+            {
+                // 解不出来就按原内容解析
+            }
+
+            if (root is null)
+            {
+                error = "内容解码失败";
+                return null;
+            }
+        }
+
+        var version = root["version"]?.ToString()?.Trim();
+        if (string.IsNullOrWhiteSpace(version))
+        {
+            error = "缺少 version 字段";
+            return null;
+        }
+
+        return new UpdateInfo
+        {
+            Version = version,
+            DownloadUrl = (root["download"] ?? root["jar"] ?? root["url"])?.ToString(),
+            Changelog = (root["changelog"] ?? root["note"])?.ToString(),
+            Force = root["force"]?.GetValue<bool>() ?? false,
+            Sha256 = (root["sha256"] ?? root["hash"])?.ToString(),
+            Mirrors = root["mirrors"] is JsonArray mirrors
+                ? mirrors.Select(node => node?.ToString() ?? string.Empty)
+                    .Where(item => !string.IsNullOrWhiteSpace(item))
+                    .ToArray()
+                : null
+        };
     }
 
     /// <summary>比较两个版本号：返回正数表示 <paramref name="left" /> 更新。</summary>
@@ -275,63 +351,95 @@ public static class ModTcsUpdate
         }, "TCS Update Download");
     }
 
-    /// <summary>把新版本下载到更新器约定的位置，返回是否成功。</summary>
+    /// <summary>把新版本下载到更新器约定的位置，返回是否成功。会依次尝试镜像与原始地址。</summary>
     private static bool _DownloadInstaller(UpdateInfo info, out string? error)
+    {
+        var errors = new List<string>();
+        var folder = Path.Combine(ModBase.exePath, "PCL");
+        Directory.CreateDirectory(folder);
+        // 与 UpdateManager.UpdateRestart 约定的一致
+        var target = Path.Combine(folder, "Plain Craft Launcher Community Edition.exe");
+        var candidates = info.DownloadCandidates().Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        if (candidates.Count == 0)
+        {
+            error = "缺少下载地址";
+            return false;
+        }
+
+        foreach (var url in candidates)
+        {
+            var temp = target + ".download";
+            try
+            {
+                ModBase.Log("[Update] 尝试从 " + url + " 下载新版本");
+                if (!_TryDownload(url, temp, out var reason))
+                {
+                    errors.Add($"{url} -> {reason}");
+                    ModBase.Log($"[Update] 下载源失败：{url}（{reason}）");
+                    continue;
+                }
+
+                // 校验一下确实是可执行文件，避免把网页当 exe
+                var magic = new byte[2];
+                using (var stream = File.OpenRead(temp)) stream.ReadExactly(magic);
+                if (magic[0] != 'M' || magic[1] != 'Z')
+                {
+                    File.Delete(temp);
+                    errors.Add($"{url} -> 不是 exe 文件");
+                    continue;
+                }
+
+                if (!string.IsNullOrWhiteSpace(info.Sha256))
+                {
+                    var actual = _FileSha256(temp);
+                    if (!string.Equals(actual, info.Sha256.Trim(), StringComparison.OrdinalIgnoreCase))
+                    {
+                        File.Delete(temp);
+                        errors.Add($"{url} -> SHA256 不匹配");
+                        continue;
+                    }
+                }
+
+                File.Move(temp, target, true);
+                error = null;
+                ModBase.Log("[Update] 新版本下载完成：" + url);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                errors.Add($"{url} -> {ex.Message}");
+                try
+                {
+                    if (File.Exists(temp)) File.Delete(temp);
+                }
+                catch
+                {
+                    // 忽略
+                }
+            }
+        }
+
+        error = errors.Count > 0 ? string.Join("；", errors) : "所有下载源都失败了";
+        return false;
+    }
+
+    private static bool _TryDownload(string url, string temp, out string? error)
     {
         error = null;
         try
         {
-            if (string.IsNullOrWhiteSpace(info.DownloadUrl))
+            using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(10) };
+            http.DefaultRequestHeaders.Add("User-Agent", "PCL-TCS/" + CurrentVersion);
+            using var response = http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead).GetAwaiter().GetResult();
+            if (!response.IsSuccessStatusCode)
             {
-                error = "缺少下载地址";
+                error = "HTTP " + (int)response.StatusCode;
                 return false;
             }
 
-            var folder = Path.Combine(ModBase.exePath, "PCL");
-            Directory.CreateDirectory(folder);
-            // 与 UpdateManager.UpdateRestart 约定的一致
-            var target = Path.Combine(folder, "Plain Craft Launcher Community Edition.exe");
-            var temp = target + ".download";
-
-            using (var http = new HttpClient { Timeout = TimeSpan.FromMinutes(10) })
-            {
-                http.DefaultRequestHeaders.Add("User-Agent", "PCL-TCS/" + CurrentVersion);
-                using var response = http
-                    .GetAsync(info.DownloadUrl, HttpCompletionOption.ResponseHeadersRead)
-                    .GetAwaiter().GetResult();
-                if (!response.IsSuccessStatusCode)
-                {
-                    error = "HTTP " + (int)response.StatusCode;
-                    return false;
-                }
-
-                using var source = response.Content.ReadAsStream();
-                using var dest = File.Create(temp);
-                source.CopyTo(dest);
-            }
-
-            // 校验一下确实是可执行文件，避免把网页当 exe
-            var magic = new byte[2];
-            using (var stream = File.OpenRead(temp)) stream.ReadExactly(magic);
-            if (magic[0] != 'M' || magic[1] != 'Z')
-            {
-                File.Delete(temp);
-                error = "下载到的不是 exe 文件";
-                return false;
-            }
-
-            if (!string.IsNullOrWhiteSpace(info.Sha256))
-            {
-                var actual = _FileSha256(temp);
-                if (!string.Equals(actual, info.Sha256.Trim(), StringComparison.OrdinalIgnoreCase))
-                {
-                    File.Delete(temp);
-                    error = "SHA256 校验不通过";
-                    return false;
-                }
-            }
-
-            File.Move(temp, target, true);
+            using var source = response.Content.ReadAsStream();
+            using var dest = File.Create(temp);
+            source.CopyTo(dest);
             return true;
         }
         catch (Exception ex)
