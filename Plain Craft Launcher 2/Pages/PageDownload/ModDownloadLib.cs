@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.IO.Compression;
@@ -273,6 +273,7 @@ public static class ModDownloadLib
             }
             catch (Exception ex)
             {
+                ModBase.Log(ex, "[Download] 分析资源文件索引地址（副加载器）失败");
                 throw new Exception(Lang.Text("Minecraft.Download.Error.AssetIndexAnalysisFailed"), ex);
             }
 

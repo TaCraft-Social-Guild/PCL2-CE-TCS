@@ -1,12 +1,12 @@
 {
-  "version": "1.1.6",
-  "download": "https://github.com/TaCraft-Social-Guild/PCL2-CE-TCS/releases/download/1.1.6/Plain.Craft.Launcher.TCS.1.1.6.exe",
-  "sha256": "B5BBBAF771F8D784D98242DA121856A8266F126AA94521F21AACDA482E234337",
+  "version": "1.1.7",
+  "download": "https://github.com/TaCraft-Social-Guild/PCL2-CE-TCS/releases/download/1.1.7/Plain.Craft.Launcher.TCS.1.1.7.exe",
+  "sha256": "4228573A9DF7F0ACEC7A0FDCFC4ADC528086D62E5FE2D6DFE4588A04FF81F436",
   "force": false,
-  "changelog": "<h2>PCL TCS 1.1.6</h2><ul><li>设置 → 软件信息 显示当前启动器版本号</li><li>新增在线更新：启动时自动检查，发现新版本可直接下载并自动替换重启</li><li>新增皮肤库：3D 预览、本地皮肤收藏、正版披风切换</li><li>离线账号支持从皮肤库换肤（需 CustomSkinLoader）</li><li>数据目录由 PCLCE 改名为 PCL TCS，启动时自动迁移</li></ul>",
+  "changelog": "<h2>PCL TCS 1.1.7</h2><ul><li>修复下载 Forge 时临时目录路径缺少分隔符、报「找不到路径 …versions」的问题</li><li>更新检查与下载继续优先使用国内镜像（GitHub API / gh-proxy 多源回退）</li><li>包含 1.1.6 的全部内容：皮肤库、离线皮肤、内置版本号、在线更新</li></ul>",
   "mirrors": [
-    "https://gh-proxy.org/https://github.com/TaCraft-Social-Guild/PCL2-CE-TCS/releases/download/1.1.6/Plain.Craft.Launcher.TCS.1.1.6.exe",
-    "https://gh-proxy.com/https://github.com/TaCraft-Social-Guild/PCL2-CE-TCS/releases/download/1.1.6/Plain.Craft.Launcher.TCS.1.1.6.exe",
-    "https://ghproxy.net/https://github.com/TaCraft-Social-Guild/PCL2-CE-TCS/releases/download/1.1.6/Plain.Craft.Launcher.TCS.1.1.6.exe"
+    "https://gh-proxy.org/https://github.com/TaCraft-Social-Guild/PCL2-CE-TCS/releases/download/1.1.7/Plain.Craft.Launcher.TCS.1.1.7.exe",
+    "https://gh-proxy.com/https://github.com/TaCraft-Social-Guild/PCL2-CE-TCS/releases/download/1.1.7/Plain.Craft.Launcher.TCS.1.1.7.exe",
+    "https://ghproxy.net/https://github.com/TaCraft-Social-Guild/PCL2-CE-TCS/releases/download/1.1.7/Plain.Craft.Launcher.TCS.1.1.7.exe"
   ]
 }

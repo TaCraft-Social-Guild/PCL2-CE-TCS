@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 using System.IO;
 using System.Net;
 using System.Text;
@@ -62,6 +62,7 @@ public static class ModDownload
         var indexAddress = Path.Combine(ModFolder.mcFolderSelected, "assets", "indexes", indexInfo["id"] + ".json");
         ModBase.Log("[Download] 实例 " + version.Name + " 对应的资源文件索引为 " + indexInfo["id"]);
         var indexUrl = (string)(indexInfo["url"] ?? "");
+        ModBase.Log("[Download] 资源文件索引地址：" + indexUrl);
         if (string.IsNullOrEmpty(indexUrl)) return null;
 
         return new DownloadFile(DlSourceLauncherOrMetaGet(indexUrl), indexAddress,
@@ -126,6 +127,7 @@ public static class ModDownload
                 }
                 catch (Exception ex)
                 {
+                    ModBase.Log(ex, "[Download] 分析资源文件索引地址失败");
                     throw new Exception(Lang.Text("Minecraft.Download.Error.AssetIndexAnalysisFailed"), ex);
                 }
             }) { ProgressWeight = 0.5d, show = false });

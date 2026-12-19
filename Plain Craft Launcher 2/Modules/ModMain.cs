@@ -1152,7 +1152,8 @@ public static class ModMain
             Path.Combine(SystemPaths.DriveLetter, "ProgramData", "PCL", "TaskTemp", $"{ModBase.GetUuid()}-{RandomUtils.NextInt(0, 1000000)}");
         Directory.CreateDirectory(resultFolder);
         ModBase.CheckPermission(resultFolder);
-        return resultFolder;
+        // 约定返回值以 \ 结尾：调用方会直接拼 "versions" 之类的子目录名
+        return resultFolder.TrimEnd('\\') + "\\";
     }
 
     #endregion
