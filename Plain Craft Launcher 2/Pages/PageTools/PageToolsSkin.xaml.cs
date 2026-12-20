@@ -430,6 +430,8 @@ public partial class PageToolsSkin
             Text = item.Name,
             FontSize = 12,
             Margin = new Thickness(0, 6, 0, 0),
+            Width = 88,
+            TextAlignment = TextAlignment.Center,
             TextTrimming = TextTrimming.CharacterEllipsis,
             ToolTip = item.Name + (item.IsSlim ? "  (Alex)" : "  (Steve)")
         });
@@ -573,6 +575,8 @@ public partial class PageToolsSkin
             Text = cape.Name,
             FontSize = 12,
             Margin = new Thickness(0, 6, 0, 0),
+            Width = 88,
+            TextAlignment = TextAlignment.Center,
             TextTrimming = TextTrimming.CharacterEllipsis,
             ToolTip = cape.Name
         });
@@ -581,7 +585,9 @@ public partial class PageToolsSkin
             {
                 Text = Lang.Text("Tools.Skin.Capes.Current"),
                 FontSize = 11,
-                Opacity = 0.7
+                Opacity = 0.7,
+                Width = 88,
+                TextAlignment = TextAlignment.Center
             });
         panel.MouseLeftButtonUp += (_, _) => _SwitchCape(profile, cape.Id, cape.Name);
         return panel;
@@ -608,7 +614,9 @@ public partial class PageToolsSkin
         {
             Text = Lang.Text("Tools.Skin.Capes.None"),
             FontSize = 12,
-            Margin = new Thickness(0, 6, 0, 0)
+            Margin = new Thickness(0, 6, 0, 0),
+            Width = 88,
+            TextAlignment = TextAlignment.Center
         });
         panel.MouseLeftButtonUp += (_, _) => _SwitchCape(profile, null, Lang.Text("Tools.Skin.Capes.None"));
         return panel;

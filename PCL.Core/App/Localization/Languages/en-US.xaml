@@ -1,4 +1,4 @@
-<!-- Formatted by xaml-lang-formatter at 2026-06-28T17:16:52. -->
+﻿<!-- Formatted by xaml-lang-formatter at 2026-06-28T17:16:52. -->
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -1517,6 +1517,7 @@
     <sys:String x:Key="Launch.Account.Auth.WebQuickLogin.Timeout">Timed out waiting for web quick login. Please try again.</sys:String>
     <sys:String x:Key="Launch.Account.Auth.WebQuickLogin.Unsupported">This authentication server has not enabled web quick login. Use password or OAuth login instead.</sys:String>
     <sys:String x:Key="Launch.Account.Auth.WebQuickLogin.Waiting">The skin site login page has been opened in your browser. The profile will be created automatically once you finish (valid for 3 minutes).</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.WebQuickLogin.Relogin">Your login has expired. The skin site login page is open in your browser — please sign in again to continue (valid for 3 minutes).</sys:String>
 
     <!-- Launch.Account.LoginDialog -->
 
@@ -3321,6 +3322,48 @@
     <!-- Tools.Skin -->
 
     <sys:String x:Key="Tools.Left.SkinLibrary">Skin library</sys:String>
+    <sys:String x:Key="Tools.Left.Schematic">Schematic Preview</sys:String>
+    <sys:String x:Key="Tools.Schematic.Title">Schematic Preview</sys:String>
+    <sys:String x:Key="Tools.Schematic.Description">Open .litematic / .schem / .nbt schematics to preview them in 3D, count materials, replace blocks and save the result.</sys:String>
+    <sys:String x:Key="Tools.Schematic.Open">Open schematic…</sys:String>
+    <sys:String x:Key="Tools.Schematic.Open.Title">Select a schematic file</sys:String>
+    <sys:String x:Key="Tools.Schematic.SaveAs">Save as…</sys:String>
+    <sys:String x:Key="Tools.Schematic.SaveAs.Title">Save schematic as</sys:String>
+    <sys:String x:Key="Tools.Schematic.Undo">Undo</sys:String>
+    <sys:String x:Key="Tools.Schematic.Revert">Reload</sys:String>
+    <sys:String x:Key="Tools.Schematic.Preview">3D Preview</sys:String>
+    <sys:String x:Key="Tools.Schematic.Preview.Hint">Drag with the left mouse button to rotate; scroll to zoom.</sys:String>
+    <sys:String x:Key="Tools.Schematic.Materials">Materials &amp; Editing</sys:String>
+    <sys:String x:Key="Tools.Schematic.Edit.Hint">Click a material below to select it, then click "Pick a block…" to choose the target and click Replace.</sys:String>
+    <sys:String x:Key="Tools.Schematic.ReplaceTo">Replace with</sys:String>
+    <sys:String x:Key="Tools.Schematic.ReplaceTo.Hint">Block ID, e.g. stone or oak_stairs[facing=east]</sys:String>
+    <sys:String x:Key="Tools.Schematic.Replace">Replace</sys:String>
+    <sys:String x:Key="Tools.Schematic.Empty">No schematic loaded yet. Click "Open schematic…" above; supports .litematic / .schem / .nbt.</sys:String>
+    <sys:String x:Key="Tools.Schematic.Replace.None">No blocks were replaced</sys:String>
+    <sys:String x:Key="Tools.Schematic.Replace.Done">Replaced {0} × {1} with {2}</sys:String>
+    <sys:String x:Key="Tools.Schematic.Load.Done">Schematic opened: {0}</sys:String>
+    <sys:String x:Key="Tools.Schematic.Load.Failed">Failed to open schematic: {0}</sys:String>
+    <sys:String x:Key="Tools.Schematic.Save.Done">Saved to: {0}</sys:String>
+    <sys:String x:Key="Tools.Schematic.Save.Failed">Failed to save schematic: {0}</sys:String>
+    <sys:String x:Key="Tools.Schematic.File.Opened">Current file: {0}</sys:String>
+    <sys:String x:Key="Tools.Schematic.Info">Format: {0}   Size: {1} × {2} × {3}   Blocks: {4}   Materials: {5}</sys:String>
+    <sys:String x:Key="Tools.Schematic.Info.Author">Author: {0}</sys:String>
+    <sys:String x:Key="Tools.Schematic.Info.Description">Description: {0}</sys:String>
+    <sys:String x:Key="Tools.Schematic.Count">{0} blocks</sys:String>
+    <sys:String x:Key="Tools.Schematic.Selected">Selected: {0}</sys:String>
+    <sys:String x:Key="Tools.Schematic.NoFile">Open a schematic file first</sys:String>
+    <sys:String x:Key="Tools.Schematic.NoSelection">Select a material from the list below first</sys:String>
+    <sys:String x:Key="Tools.Schematic.InvalidState">Invalid block ID: {0} (e.g. stone, minecraft:oak_planks)</sys:String>
+    <sys:String x:Key="Tools.Schematic.Undo.Empty">Nothing to undo</sys:String>
+    <sys:String x:Key="Tools.Schematic.Undo.Done">Undid the last change</sys:String>
+    <sys:String x:Key="Tools.Schematic.Revert.Done">Reloaded the file contents</sys:String>
+    <sys:String x:Key="Tools.Schematic.PickTarget">Pick a block…</sys:String>
+    <sys:String x:Key="Tools.Schematic.Target.None">No block selected</sys:String>
+    <sys:String x:Key="Tools.Schematic.Picker.Title">Select Item</sys:String>
+    <sys:String x:Key="Tools.Schematic.Picker.Search">Search items by name or ID</sys:String>
+    <sys:String x:Key="Tools.Schematic.Picker.Empty">No matching blocks</sys:String>
+    <sys:String x:Key="Tools.Schematic.Picker.Count">Showing {0} of {1} blocks</sys:String>
+    <sys:String x:Key="Tools.Schematic.NoTarget">Click "Pick a block…" to choose the target block first</sys:String>
     <sys:String x:Key="Tools.Skin.Accounts">Accounts</sys:String>
     <sys:String x:Key="Tools.Skin.AddAccount">Add account</sys:String>
     <sys:String x:Key="Tools.Skin.AddAccount.LaunchPage">Microsoft and third-party accounts need a sign-in. Switched to the Launch page, click \u201c+\u201d there to add one.</sys:String>

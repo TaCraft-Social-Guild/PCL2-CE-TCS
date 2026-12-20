@@ -1588,6 +1588,7 @@ public partial class FormMain
         ToolsGameLink = 1,
         ToolsSkin = 2,
         ToolsTest = 3,
+        ToolsSchematic = 4,
 
         VersionOverall = 0,
         VersionSetup = 1,

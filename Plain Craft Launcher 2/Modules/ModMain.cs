@@ -38,6 +38,7 @@ public static class ModMain
     public static PageToolsGameLink? frmToolsGameLink;
     public static PageToolsTest? frmToolsTest;
     public static PageToolsSkin? frmToolsSkin;
+    public static PageToolsSchematic? frmToolsSchematic;
     public static PageDownloadLeft? frmDownloadLeft;
     public static PageDownloadInstall? frmDownloadInstall;
     public static PageDownloadClient? frmDownloadClient;

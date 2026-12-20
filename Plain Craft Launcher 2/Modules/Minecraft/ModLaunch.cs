@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Net;
@@ -753,19 +753,33 @@ public static class ModLaunch
         LogWrapper.Info("Profile","验证方式：" + input.Description);
         data.Progress = 0.1d;
         var existing = input.IsExist && !ProfileService.IsCreatingProfile ? ProfileService.Current : null;
-        var stored = ProfileService.AuthenticateAsync(input.ProviderType, new AuthenticationRequest
+        McProfile stored;
+        try
         {
-            Server = input.BaseUrl,
-            DiscoveryAddress = input.DiscoveryAddress,
-            Username = input.UserName,
-            Password = input.Password,
-            ForceRefresh = data.isForceRestarting,
-            ForceReselectProfile = input.ForceReselectProfile,
-            DeviceCodeHandler = input.ProviderType == ProfileType.YggdrasilConnect
-                ? ProfileUi.ShowDeviceCodeLoginAsync
-                : null,
-            ProfileSelector = (candidates, _) => Task.FromResult(_SelectAuthProfile(candidates))
-        }, existing, select: true, data.AbortedToken).GetAwaiter().GetResult();
+            stored = ProfileService.AuthenticateAsync(input.ProviderType, new AuthenticationRequest
+            {
+                Server = input.BaseUrl,
+                DiscoveryAddress = input.DiscoveryAddress,
+                Username = input.UserName,
+                Password = input.Password,
+                ForceRefresh = data.isForceRestarting,
+                ForceReselectProfile = input.ForceReselectProfile,
+                DeviceCodeHandler = input.ProviderType == ProfileType.YggdrasilConnect
+                    ? ProfileUi.ShowDeviceCodeLoginAsync
+                    : null,
+                ProfileSelector = (candidates, _) => Task.FromResult(_SelectAuthProfile(candidates))
+            }, existing, select: true, data.AbortedToken).GetAwaiter().GetResult();
+        }
+        catch (Exception ex) when (ModTcsWebLogin.CanRelogin(existing) && !data.IsAborted)
+        {
+            // TCS 定制：网页快捷登录来的账号没有本地密码，凭据失效时不能让人去输密码，
+            // 直接回皮肤站走网页重新登录，成功后更新这个档案并继续启动。
+            ModBase.Log("[Profile] 第三方验证凭据失效，尝试网页快捷重新登录：" + ex.Message);
+            var relogged = ModTcsWebLogin.Relogin(existing!, data.AbortedToken);
+            if (relogged is null) throw;
+            stored = relogged;
+        }
+
         if (data.IsAborted) throw new ThreadInterruptedException();
 
         data.output = new McLoginResult

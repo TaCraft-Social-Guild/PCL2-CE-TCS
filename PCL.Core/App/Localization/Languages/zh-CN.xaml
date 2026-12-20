@@ -1,4 +1,4 @@
-<!-- Formatted by xaml-lang-formatter at 2026-06-28T17:16:52. -->
+﻿<!-- Formatted by xaml-lang-formatter at 2026-06-28T17:16:52. -->
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -1517,6 +1517,7 @@
     <sys:String x:Key="Launch.Account.Auth.WebQuickLogin.Timeout">网页快捷登录等待超时，请重新发起登录</sys:String>
     <sys:String x:Key="Launch.Account.Auth.WebQuickLogin.Unsupported">这个验证服务器没有开通网页快捷登录，请改用密码或 OAuth 登录</sys:String>
     <sys:String x:Key="Launch.Account.Auth.WebQuickLogin.Waiting">已在浏览器中打开皮肤站登录页，登录完成后会自动创建档案（3 分钟内有效）</sys:String>
+    <sys:String x:Key="Launch.Account.Auth.WebQuickLogin.Relogin">登录已过期，已在浏览器中打开皮肤站登录页，请重新登录以继续（3 分钟内有效）</sys:String>
 
     <!-- Launch.Account.LoginDialog -->
 
@@ -3321,6 +3322,48 @@
     <!-- Tools.Skin -->
 
     <sys:String x:Key="Tools.Left.SkinLibrary">皮肤库</sys:String>
+    <sys:String x:Key="Tools.Left.Schematic">投影预览</sys:String>
+    <sys:String x:Key="Tools.Schematic.Title">投影预览</sys:String>
+    <sys:String x:Key="Tools.Schematic.Description">打开 .litematic / .schem / .nbt 投影文件，查看 3D 预览、统计材料，还能直接替换方块并另存。</sys:String>
+    <sys:String x:Key="Tools.Schematic.Open">打开投影…</sys:String>
+    <sys:String x:Key="Tools.Schematic.Open.Title">选择投影文件</sys:String>
+    <sys:String x:Key="Tools.Schematic.SaveAs">另存为…</sys:String>
+    <sys:String x:Key="Tools.Schematic.SaveAs.Title">另存投影</sys:String>
+    <sys:String x:Key="Tools.Schematic.Undo">撤销</sys:String>
+    <sys:String x:Key="Tools.Schematic.Revert">还原</sys:String>
+    <sys:String x:Key="Tools.Schematic.Preview">3D 预览</sys:String>
+    <sys:String x:Key="Tools.Schematic.Preview.Hint">按住左键拖动旋转，滚轮缩放</sys:String>
+    <sys:String x:Key="Tools.Schematic.Materials">材料与编辑</sys:String>
+    <sys:String x:Key="Tools.Schematic.Edit.Hint">点下面的材料可以选中它，再点「选择方块…」选好目标方块，然后点「替换」。</sys:String>
+    <sys:String x:Key="Tools.Schematic.ReplaceTo">替换为</sys:String>
+    <sys:String x:Key="Tools.Schematic.ReplaceTo.Hint">方块 ID，如 stone、oak_stairs[facing=east]</sys:String>
+    <sys:String x:Key="Tools.Schematic.Replace">替换</sys:String>
+    <sys:String x:Key="Tools.Schematic.Empty">还没有打开投影。点上面的「打开投影…」选一个文件；支持 .litematic / .schem / .nbt。</sys:String>
+    <sys:String x:Key="Tools.Schematic.Replace.None">没有找到可以替换的方块</sys:String>
+    <sys:String x:Key="Tools.Schematic.Replace.Done">已将 {0} 个 {1} 替换为 {2}</sys:String>
+    <sys:String x:Key="Tools.Schematic.Load.Done">已打开投影：{0}</sys:String>
+    <sys:String x:Key="Tools.Schematic.Load.Failed">打开投影失败：{0}</sys:String>
+    <sys:String x:Key="Tools.Schematic.Save.Done">已保存到：{0}</sys:String>
+    <sys:String x:Key="Tools.Schematic.Save.Failed">保存投影失败：{0}</sys:String>
+    <sys:String x:Key="Tools.Schematic.File.Opened">当前文件：{0}</sys:String>
+    <sys:String x:Key="Tools.Schematic.Info">格式：{0}　尺寸：{1} × {2} × {3}　方块：{4}　材料种类：{5}</sys:String>
+    <sys:String x:Key="Tools.Schematic.Info.Author">作者：{0}</sys:String>
+    <sys:String x:Key="Tools.Schematic.Info.Description">描述：{0}</sys:String>
+    <sys:String x:Key="Tools.Schematic.Count">{0} 个方块</sys:String>
+    <sys:String x:Key="Tools.Schematic.Selected">已选中：{0}</sys:String>
+    <sys:String x:Key="Tools.Schematic.NoFile">请先打开一个投影文件</sys:String>
+    <sys:String x:Key="Tools.Schematic.NoSelection">请先在下面的材料列表里选中一个方块</sys:String>
+    <sys:String x:Key="Tools.Schematic.InvalidState">方块 ID 写得不对：{0}（示例：stone、minecraft:oak_planks）</sys:String>
+    <sys:String x:Key="Tools.Schematic.Undo.Empty">没有可以撤销的修改</sys:String>
+    <sys:String x:Key="Tools.Schematic.Undo.Done">已撤销上一步修改</sys:String>
+    <sys:String x:Key="Tools.Schematic.Revert.Done">已还原为文件内容</sys:String>
+    <sys:String x:Key="Tools.Schematic.PickTarget">选择方块…</sys:String>
+    <sys:String x:Key="Tools.Schematic.Target.None">未选择方块</sys:String>
+    <sys:String x:Key="Tools.Schematic.Picker.Title">选择物品</sys:String>
+    <sys:String x:Key="Tools.Schematic.Picker.Search">按名称或 ID 搜索物品</sys:String>
+    <sys:String x:Key="Tools.Schematic.Picker.Empty">没有找到匹配的方块</sys:String>
+    <sys:String x:Key="Tools.Schematic.Picker.Count">显示 {0} / 共 {1} 种方块</sys:String>
+    <sys:String x:Key="Tools.Schematic.NoTarget">请先点「选择方块…」选一个要替换成的方块</sys:String>
     <sys:String x:Key="Tools.Skin.Accounts">账户</sys:String>
     <sys:String x:Key="Tools.Skin.AddAccount">添加账户</sys:String>
     <sys:String x:Key="Tools.Skin.AddAccount.LaunchPage">正版与第三方账号需要登录，已切回启动页，点那里的「＋」按提示添加</sys:String>

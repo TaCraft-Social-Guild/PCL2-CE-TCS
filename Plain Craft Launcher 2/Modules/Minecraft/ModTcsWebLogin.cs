@@ -49,15 +49,66 @@ public static class ModTcsWebLogin
         ModBase.RunInNewThread(() => _Run(origin, authServer), "TCS Web Quick Login");
     }
 
+    /// <summary>
+    ///     这个档案能不能走网页快捷登录来续期。
+    ///     只有没有本地密码的第三方验证档案才需要（网页登录拿到的凭据本来就没有密码）。
+    /// </summary>
+    public static bool CanRelogin(McProfile? profile) =>
+        profile is { ProfileType: ProfileType.Authlib } &&
+        string.IsNullOrWhiteSpace(profile.Password) &&
+        !string.IsNullOrWhiteSpace(profile.Server) &&
+        _GetOrigin(profile.Server) is not null;
+
+    /// <summary>
+    ///     TCS 定制：为已有档案走一遍网页重新登录。凭据过期时由启动流程调用，
+    ///     成功后更新这个档案并返回它；取消或失败返回 null，调用方继续抛原来的错误。
+    /// </summary>
+    public static McProfile? Relogin(McProfile profile, CancellationToken token = default)
+    {
+        var origin = _GetOrigin(profile.Server ?? "");
+        if (origin is null || _isRunning) return null;
+
+        _isRunning = true;
+        try
+        {
+            return _ExecuteLogin(origin, profile.Server!, profile, true, token);
+        }
+        finally
+        {
+            ProfileService.IsCreatingProfile = false;
+            _isRunning = false;
+        }
+    }
+
     private static void _Run(string origin, string authServer)
+    {
+        try
+        {
+            _ExecuteLogin(origin, authServer, null, false, CancellationToken.None);
+        }
+        finally
+        {
+            ProfileService.IsCreatingProfile = false;
+            _isRunning = false;
+        }
+    }
+
+    /// <summary>
+    ///     网页快捷登录的完整流程：开本机回调端口 → 打开皮肤站登录页 → 等回调 → 写入档案。
+    /// </summary>
+    /// <param name="existing">为已有档案续期时传入；新建档案传 null。</param>
+    /// <param name="isRelogin">是否属于登录过期后的自动重新登录（影响提示文案与失败时的处理）。</param>
+    private static McProfile? _ExecuteLogin(string origin, string authServer, McProfile? existing, bool isRelogin,
+        CancellationToken token)
     {
         CallbackServer? server = null;
         try
         {
             if (!_IsRouteAvailable(origin))
             {
-                HintService.Hint(Lang.Text("Launch.Account.Auth.WebQuickLogin.Unsupported"), HintType.Warning);
-                return;
+                if (!isRelogin)
+                    HintService.Hint(Lang.Text("Launch.Account.Auth.WebQuickLogin.Unsupported"), HintType.Warning);
+                return null;
             }
 
             server = CallbackServer.TryCreate();
@@ -67,21 +118,25 @@ public static class ModTcsWebLogin
             var url = $"{origin}{LoginRoute}?callback={Uri.EscapeDataString(server.CallbackUrl)}&state={state}";
             ModBase.Log($"[TCS WebLogin] 网页快捷登录：{url}");
 
-            HintService.Hint(Lang.Text("Launch.Account.Auth.WebQuickLogin.Waiting"), HintType.Info);
+            HintService.Hint(
+                Lang.Text(isRelogin
+                    ? "Launch.Account.Auth.WebQuickLogin.Relogin"
+                    : "Launch.Account.Auth.WebQuickLogin.Waiting"), HintType.Info);
             ModBase.OpenWebsite(url);
 
-            var fields = server.Wait(state, LoginTimeout);
+            var fields = server.Wait(state, LoginTimeout, token);
             if (fields is null)
             {
-                HintService.Hint(Lang.Text("Launch.Account.Auth.WebQuickLogin.Timeout"), HintType.Warning);
-                return;
+                if (!token.IsCancellationRequested)
+                    HintService.Hint(Lang.Text("Launch.Account.Auth.WebQuickLogin.Timeout"), HintType.Warning);
+                return null;
             }
 
             if (fields.TryGetValue("error", out var error))
             {
                 var detail = fields.GetValueOrDefault("error_description") ?? error;
                 HintService.Hint(Lang.Text("Launch.Account.Auth.WebQuickLogin.Failed", detail), HintType.Error);
-                return;
+                return null;
             }
 
             var accessToken = _Field(fields, "accessToken");
@@ -92,29 +147,34 @@ public static class ModTcsWebLogin
             {
                 HintService.Hint(Lang.Text("Launch.Account.Auth.WebQuickLogin.Failed",
                     Lang.Text("Launch.Account.Auth.WebQuickLogin.BadPayload")), HintType.Error);
-                return;
+                return null;
             }
 
-            var profile = _CreateProfile(authServer, fields);
+            var profile = _CreateProfile(authServer, fields, existing);
             ModBase.Log($"[TCS WebLogin] 网页快捷登录成功：{profile.UserName} @ {profile.Server}");
             HintService.Hint(Lang.Text("Launch.Account.Auth.WebQuickLogin.Success", profile.UserName),
                 HintType.Success);
-            ModBase.RunInUi(() =>
-            {
-                ModMain.frmLoginProfileSkin?.Reload();
-                ModMain.frmLaunchLeft.RefreshPage(true);
-            });
+            if (!isRelogin)
+                ModBase.RunInUi(() =>
+                {
+                    ModMain.frmLoginProfileSkin?.Reload();
+                    ModMain.frmLaunchLeft.RefreshPage(true);
+                });
+            return profile;
         }
         catch (Exception ex)
         {
-            ModBase.Log(ex, "[TCS WebLogin] 网页快捷登录失败", ModBase.LogLevel.Msgbox,
-                userSummary: Lang.Text("Launch.Account.Auth.LoginFailed"));
+            if (token.IsCancellationRequested) return null;
+            if (isRelogin)
+                ModBase.Log(ex, "[TCS WebLogin] 网页重新登录失败", ModBase.LogLevel.Debug);
+            else
+                ModBase.Log(ex, "[TCS WebLogin] 网页快捷登录失败", ModBase.LogLevel.Msgbox,
+                    userSummary: Lang.Text("Launch.Account.Auth.LoginFailed"));
+            return null;
         }
         finally
         {
             server?.Dispose();
-            ProfileService.IsCreatingProfile = false;
-            _isRunning = false;
         }
     }
 
@@ -137,7 +197,8 @@ public static class ModTcsWebLogin
         }
     }
 
-    private static McProfile _CreateProfile(string authServer, Dictionary<string, string> fields)
+    private static McProfile _CreateProfile(string authServer, Dictionary<string, string> fields,
+        McProfile? existing = null)
     {
         var serverField = _Field(fields, "server");
         var apiRoot = _NormalizeApiRoot(string.IsNullOrWhiteSpace(serverField) ? authServer : serverField);
@@ -153,7 +214,7 @@ public static class ModTcsWebLogin
             LoginName = _Field(fields, "username"),
             Provider = "authlib"
         };
-        return ProfileService.ApplyAuthenticationResult(result, null, select: true);
+        return ProfileService.ApplyAuthenticationResult(result, existing, select: true);
     }
 
     private static string? _GetServerName(string apiRoot)
@@ -249,12 +310,12 @@ public static class ModTcsWebLogin
         /// <summary>
         ///     等待皮肤站把凭据送回来。state 不符或超时都会返回 <c>null</c>。
         /// </summary>
-        public Dictionary<string, string>? Wait(string expectedState, TimeSpan timeout)
+        public Dictionary<string, string>? Wait(string expectedState, TimeSpan timeout, CancellationToken token = default)
         {
             var deadline = DateTime.UtcNow + timeout;
-            while (_listener.IsListening && DateTime.UtcNow < deadline)
+            while (_listener.IsListening && DateTime.UtcNow < deadline && !token.IsCancellationRequested)
             {
-                var context = _Accept(deadline);
+                var context = _Accept(deadline, token);
                 if (context is null) return null;
                 var fields = _Handle(context, expectedState);
                 if (fields is not null) return fields;
@@ -263,12 +324,18 @@ public static class ModTcsWebLogin
             return null;
         }
 
-        private HttpListenerContext? _Accept(DateTime deadline)
+        private HttpListenerContext? _Accept(DateTime deadline, CancellationToken token)
         {
-            var remaining = deadline - DateTime.UtcNow;
-            if (remaining <= TimeSpan.Zero) return null;
             var task = _listener.GetContextAsync();
-            if (!task.Wait(remaining)) return null;
+            while (true)
+            {
+                if (token.IsCancellationRequested) return null;
+                var remaining = deadline - DateTime.UtcNow;
+                if (remaining <= TimeSpan.Zero) return null;
+                var slice = remaining < TimeSpan.FromMilliseconds(200) ? remaining : TimeSpan.FromMilliseconds(200);
+                if (task.Wait(slice)) break;
+            }
+
             try
             {
                 return task.Result;

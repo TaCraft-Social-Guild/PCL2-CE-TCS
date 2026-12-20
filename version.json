@@ -1,12 +1,12 @@
 {
-  "version": "1.1.7",
-  "download": "https://github.com/TaCraft-Social-Guild/PCL2-CE-TCS/releases/download/1.1.7/Plain.Craft.Launcher.TCS.1.1.7.exe",
-  "sha256": "4228573A9DF7F0ACEC7A0FDCFC4ADC528086D62E5FE2D6DFE4588A04FF81F436",
+  "version": "1.1.8",
+  "download": "https://github.com/TaCraft-Social-Guild/PCL2-CE-TCS/releases/download/1.1.8/Plain.Craft.Launcher.TCS.1.1.8.exe",
+  "sha256": "E7860600BD758AD72FEEEF4A1C3EDD8A03DF5D7AD833C23C4FC9544226ABF5A7",
   "force": false,
-  "changelog": "<h2>PCL TCS 1.1.7</h2><ul><li>修复下载 Forge 时临时目录路径缺少分隔符、报「找不到路径 …versions」的问题</li><li>更新检查与下载继续优先使用国内镜像（GitHub API / gh-proxy 多源回退）</li><li>包含 1.1.6 的全部内容：皮肤库、离线皮肤、内置版本号、在线更新</li></ul>",
+  "changelog": "<h2>PCL TCS 1.1.8</h2><ul><li>新增「工具 → 投影预览」，可以预览投影原理图，并替换原理图的方块</li><li>修复皮肤库/皮肤名字倾斜问题</li><li>修复网页快捷登录的第三方验证账号凭据过期后，启动游戏报错的问题：现在会自动打开皮肤站登录页重新登录，成功后更新原档案并继续启动，不需要再输密码</li></ul>",
   "mirrors": [
-    "https://gh-proxy.org/https://github.com/TaCraft-Social-Guild/PCL2-CE-TCS/releases/download/1.1.7/Plain.Craft.Launcher.TCS.1.1.7.exe",
-    "https://gh-proxy.com/https://github.com/TaCraft-Social-Guild/PCL2-CE-TCS/releases/download/1.1.7/Plain.Craft.Launcher.TCS.1.1.7.exe",
-    "https://ghproxy.net/https://github.com/TaCraft-Social-Guild/PCL2-CE-TCS/releases/download/1.1.7/Plain.Craft.Launcher.TCS.1.1.7.exe"
+    "https://gh-proxy.org/https://github.com/TaCraft-Social-Guild/PCL2-CE-TCS/releases/download/1.1.8/Plain.Craft.Launcher.TCS.1.1.8.exe",
+    "https://gh-proxy.com/https://github.com/TaCraft-Social-Guild/PCL2-CE-TCS/releases/download/1.1.8/Plain.Craft.Launcher.TCS.1.1.8.exe",
+    "https://ghproxy.net/https://github.com/TaCraft-Social-Guild/PCL2-CE-TCS/releases/download/1.1.8/Plain.Craft.Launcher.TCS.1.1.8.exe"
   ]
 }

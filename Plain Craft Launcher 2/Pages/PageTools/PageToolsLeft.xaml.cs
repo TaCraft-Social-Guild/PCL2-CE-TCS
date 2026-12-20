@@ -90,6 +90,12 @@ public partial class PageToolsLeft
                     ModMain.frmToolsSkin = new PageToolsSkin();
                 return ModMain.frmToolsSkin;
             }
+            case FormMain.PageSubType.ToolsSchematic:
+            {
+                if (ModMain.frmToolsSchematic is null)
+                    ModMain.frmToolsSchematic = new PageToolsSchematic();
+                return ModMain.frmToolsSchematic;
+            }
             default:
             {
                 throw new Exception("未知的更多子页面种类：" + (int)targetID);
